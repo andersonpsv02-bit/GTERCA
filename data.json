@@ -808,9 +808,12 @@
   "2026-10__vilson__mvi8of3bpob9": {
    "mes": "2026-10",
    "nome": "Vilson",
-   "pago": false,
+   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "forma": "pix",
+   "pixDe": "Anderson (repasse do Vilson)",
+   "pixData": "30 nov"
   },
   "2026-11__aldo": {
    "mes": "2026-11",
@@ -1883,7 +1886,10 @@
    "mes": "2026-12",
    "quadra": 750,
    "quadraPago": false,
-   "semBola": true
+   "semBola": true,
+   "juizPagos": [
+    100
+   ]
   }
  },
  "config": {
@@ -2004,5 +2010,5 @@
    "mes": "2026-11"
   }
  },
- "atualizadoEm": "02/12/2026 13:59"
+ "atualizadoEm": "02/12/2026 14:00"
 }
