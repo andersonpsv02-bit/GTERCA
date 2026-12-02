@@ -868,14 +868,6 @@
    "tipo": "uniforme",
    "valor": 15
   },
-  "2026-11__bruno__unif1": {
-   "mes": "2026-11",
-   "nome": "Bruno",
-   "pago": false,
-   "parcela": 1,
-   "tipo": "uniforme",
-   "valor": 15
-  },
   "2026-11__carioca": {
    "forma": "pix",
    "mes": "2026-11",
@@ -1483,14 +1475,6 @@
   "2026-12__aranha__unif2": {
    "mes": "2026-12",
    "nome": "Aranha",
-   "pago": false,
-   "parcela": 2,
-   "tipo": "uniforme",
-   "valor": 15
-  },
-  "2026-12__bruno__unif2": {
-   "mes": "2026-12",
-   "nome": "Bruno",
    "pago": false,
    "parcela": 2,
    "tipo": "uniforme",
@@ -2113,5 +2097,5 @@
    }
   }
  },
- "atualizadoEm": "02/12/2026 14:56"
+ "atualizadoEm": "02/12/2026 18:26"
 }
