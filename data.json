@@ -912,27 +912,27 @@
    "valor": 20
   },
   "2026-11__davidson": {
+   "forma": "pix",
    "mes": "2026-11",
    "nome": "Davidson",
    "pago": true,
-   "tipo": "mensal",
-   "valor": 70,
-   "forma": "pix",
-   "pixDe": "Davidson Ribeiro Eufrasio",
    "pixData": "17 nov",
-   "pixRef": "px1ipqgx23m"
+   "pixDe": "Davidson Ribeiro Eufrasio",
+   "pixRef": "px1ipqgx23m",
+   "tipo": "mensal",
+   "valor": 70
   },
   "2026-11__davidson__unif1": {
+   "forma": "pix",
    "mes": "2026-11",
    "nome": "Davidson",
    "pago": true,
    "parcela": 1,
-   "tipo": "uniforme",
-   "valor": 15,
-   "forma": "pix",
-   "pixDe": "Davidson Ribeiro Eufrasio",
    "pixData": "17 nov",
-   "pixRef": "px1a02gae3m"
+   "pixDe": "Davidson Ribeiro Eufrasio",
+   "pixRef": "px1a02gae3m",
+   "tipo": "uniforme",
+   "valor": 15
   },
   "2026-11__deda": {
    "forma": "pix",
@@ -965,17 +965,25 @@
    "valor": 20
   },
   "2026-11__diego-miller": {
+   "forma": "pix",
    "mes": "2026-11",
    "nome": "Diego Miller",
-   "pago": false,
+   "pago": true,
+   "pixData": "01 dez",
+   "pixDe": "Diego Xavier Dos Santos",
+   "pixRef": "px1jo3n4q3m",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 66
   },
   "2026-11__diego-miller__unif1": {
+   "forma": "pix",
    "mes": "2026-11",
    "nome": "Diego Miller",
-   "pago": false,
+   "pago": true,
    "parcela": 1,
+   "pixData": "01 dez",
+   "pixDe": "Diego Xavier Dos Santos",
+   "pixRef": "px1jo3n4q3m",
    "tipo": "uniforme",
    "valor": 15
   },
@@ -1018,15 +1026,15 @@
    "valor": 15
   },
   "2026-11__edson__av1711b": {
+   "forma": "pix",
    "mes": "2026-11",
    "nome": "Edson",
-   "tipo": "avulso",
-   "valor": 20,
    "pago": true,
-   "forma": "pix",
-   "pixDe": "EDSON FLORENCIO",
    "pixData": "18 nov",
-   "pixRef": "px1apcudp3m"
+   "pixDe": "EDSON FLORENCIO",
+   "pixRef": "px1apcudp3m",
+   "tipo": "avulso",
+   "valor": 20
   },
   "2026-11__elias": {
    "forma": "dinheiro",
@@ -1046,15 +1054,15 @@
    "valor": 15
   },
   "2026-11__felipe-dos-anjos__av1711a": {
+   "forma": "pix",
    "mes": "2026-11",
    "nome": "Felipe dos Anjos",
-   "tipo": "avulso",
-   "valor": 20,
    "pago": true,
-   "forma": "pix",
-   "pixDe": "Felipe dos Anjos Constança",
    "pixData": "17 nov",
-   "pixRef": "pxgfnywl3m"
+   "pixDe": "Felipe dos Anjos Constança",
+   "pixRef": "pxgfnywl3m",
+   "tipo": "avulso",
+   "valor": 20
   },
   "2026-11__felipe": {
    "mes": "2026-11",
@@ -1414,6 +1422,13 @@
    "tipo": "uniforme",
    "valor": 30
   },
+  "2026-12__aldo": {
+   "mes": "2026-12",
+   "nome": "Aldo",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__aldo__unif2": {
    "mes": "2026-12",
    "nome": "Aldo",
@@ -1422,6 +1437,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__anderson": {
+   "mes": "2026-12",
+   "nome": "Anderson",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__anderson__unif2": {
    "mes": "2026-12",
    "nome": "Anderson",
@@ -1429,6 +1451,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__aranha": {
+   "mes": "2026-12",
+   "nome": "Aranha",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__aranha__unif2": {
    "mes": "2026-12",
@@ -1446,6 +1475,28 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__carioca": {
+   "mes": "2026-12",
+   "nome": "Carioca",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
+  "2026-12__carioca__unif2": {
+   "mes": "2026-12",
+   "nome": "Carioca",
+   "pago": false,
+   "parcela": 2,
+   "tipo": "uniforme",
+   "valor": 15
+  },
+  "2026-12__davidson": {
+   "mes": "2026-12",
+   "nome": "Davidson",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__davidson__unif2": {
    "mes": "2026-12",
    "nome": "Davidson",
@@ -1453,6 +1504,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__deda": {
+   "mes": "2026-12",
+   "nome": "Deda",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__deda__unif2": {
    "mes": "2026-12",
@@ -1462,13 +1520,35 @@
    "tipo": "uniforme",
    "valor": 15
   },
-  "2026-12__diego-miller__unif2": {
+  "2026-12__diego-miller": {
+   "forma": "pix",
    "mes": "2026-12",
    "nome": "Diego Miller",
-   "pago": false,
+   "pago": true,
+   "pixData": "01 dez",
+   "pixDe": "Diego Xavier Dos Santos",
+   "pixRef": "px1jo3n4q3m",
+   "tipo": "mensal",
+   "valor": 55
+  },
+  "2026-12__diego-miller__unif2": {
+   "forma": "pix",
+   "mes": "2026-12",
+   "nome": "Diego Miller",
+   "pago": true,
    "parcela": 2,
+   "pixData": "01 dez",
+   "pixDe": "Diego Xavier Dos Santos",
+   "pixRef": "px1jo3n4q3m",
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__dieguinho": {
+   "mes": "2026-12",
+   "nome": "Dieguinho",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__dieguinho__unif2": {
    "mes": "2026-12",
@@ -1493,6 +1573,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__elias": {
+   "mes": "2026-12",
+   "nome": "Elias",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__elias__unif2": {
    "mes": "2026-12",
    "nome": "Elias",
@@ -1500,6 +1587,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__felipe": {
+   "mes": "2026-12",
+   "nome": "Felipe",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__felipe__unif2": {
    "mes": "2026-12",
@@ -1509,6 +1603,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__fernando": {
+   "mes": "2026-12",
+   "nome": "Fernando",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__fernando__unif2": {
    "mes": "2026-12",
    "nome": "Fernando",
@@ -1516,6 +1617,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__gilliard": {
+   "mes": "2026-12",
+   "nome": "Gilliard",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__gilliard__unif2": {
    "mes": "2026-12",
@@ -1525,6 +1633,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__henrique": {
+   "mes": "2026-12",
+   "nome": "Henrique",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__henrique__unif2": {
    "mes": "2026-12",
    "nome": "Henrique",
@@ -1532,6 +1647,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__junior": {
+   "mes": "2026-12",
+   "nome": "Junior",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__junior__unif2": {
    "mes": "2026-12",
@@ -1556,6 +1678,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__liminha": {
+   "mes": "2026-12",
+   "nome": "Liminha",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__liminha__unif2": {
    "mes": "2026-12",
    "nome": "Liminha",
@@ -1563,6 +1692,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__marcao": {
+   "mes": "2026-12",
+   "nome": "Marcão",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__marcao__unif2": {
    "mes": "2026-12",
@@ -1572,6 +1708,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__nando": {
+   "mes": "2026-12",
+   "nome": "Nando",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__nando__unif2": {
    "mes": "2026-12",
    "nome": "Nando",
@@ -1579,6 +1722,36 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__nicanor": {
+   "forma": "pix",
+   "mes": "2026-12",
+   "nome": "Nicanor",
+   "pago": true,
+   "pixData": "01 dez",
+   "pixDe": "Henrique Domingos Jose dos Santos",
+   "pixRef": "px1uk59y63m",
+   "tipo": "mensal",
+   "valor": 55
+  },
+  "2026-12__nicanor__unif2": {
+   "forma": "pix",
+   "mes": "2026-12",
+   "nome": "Nicanor",
+   "pago": true,
+   "parcela": 2,
+   "pixData": "01 dez",
+   "pixDe": "Henrique Domingos Jose dos Santos",
+   "pixRef": "px1uk59y63m",
+   "tipo": "uniforme",
+   "valor": 15
+  },
+  "2026-12__patinha": {
+   "mes": "2026-12",
+   "nome": "Patinha",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__patinha__unif2": {
    "mes": "2026-12",
@@ -1588,6 +1761,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__peterson": {
+   "mes": "2026-12",
+   "nome": "Peterson",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__peterson__unif2": {
    "mes": "2026-12",
    "nome": "Peterson",
@@ -1596,6 +1776,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__serginho": {
+   "mes": "2026-12",
+   "nome": "Serginho",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
+  },
   "2026-12__serginho__unif2": {
    "mes": "2026-12",
    "nome": "Serginho",
@@ -1603,6 +1790,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__tl": {
+   "mes": "2026-12",
+   "nome": "TL",
+   "pago": false,
+   "tipo": "mensal",
+   "valor": 55
   },
   "2026-12__tl__unif2": {
    "mes": "2026-12",
@@ -1657,6 +1851,9 @@
   "2026-11": {
    "bola": 200,
    "bolaPago": false,
+   "bolaPagos": [
+    150
+   ],
    "juiz": 320,
    "juizPago": true,
    "juizPagos": [
@@ -1676,9 +1873,6 @@
     200,
     135,
     300
-   ],
-   "bolaPagos": [
-    150
    ]
   },
   "2026-12": {
@@ -1810,5 +2004,5 @@
    "mes": "2026-11"
   }
  },
- "atualizadoEm": "26/11/2026 21:04"
+ "atualizadoEm": "02/12/2026 13:59"
 }
