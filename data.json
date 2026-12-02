@@ -1606,6 +1606,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__felipinho": {
+   "mes": "2026-12",
+   "nome": "Felipinho",
+   "tipo": "mensal",
+   "valor": 55,
+   "pago": false
+  },
   "2026-12__fernando": {
    "mes": "2026-12",
    "nome": "Fernando",
@@ -1808,6 +1815,13 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__yuri": {
+   "mes": "2026-12",
+   "nome": "Yuri",
+   "tipo": "mensal",
+   "valor": 55,
+   "pago": false
   }
  },
  "custosFixos": {
@@ -2052,9 +2066,11 @@
     "aranha": "b",
     "dieguinho": "b",
     "junior": "r",
-    "diego-miller": "b"
+    "diego-miller": "b",
+    "felipinho": "b",
+    "yuri": "r"
    }
   }
  },
- "atualizadoEm": "02/12/2026 14:38"
+ "atualizadoEm": "02/12/2026 14:39"
 }
