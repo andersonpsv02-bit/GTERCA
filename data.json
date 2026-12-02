@@ -1493,6 +1493,13 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__danilo__av0212a": {
+   "mes": "2026-12",
+   "nome": "Duff",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": false
+  },
   "2026-12__davidson": {
    "mes": "2026-12",
    "nome": "Davidson",
@@ -2088,5 +2095,5 @@
    }
   }
  },
- "atualizadoEm": "02/12/2026 14:45"
+ "atualizadoEm": "02/12/2026 14:55"
 }
