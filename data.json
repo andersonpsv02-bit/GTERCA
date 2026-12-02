@@ -1613,6 +1613,14 @@
    "valor": 55,
    "pago": false
   },
+  "2026-12__felipinho__unif1": {
+   "mes": "2026-12",
+   "nome": "Felipinho",
+   "tipo": "uniforme",
+   "parcela": 1,
+   "valor": 15,
+   "pago": false
+  },
   "2026-12__fernando": {
    "mes": "2026-12",
    "nome": "Fernando",
@@ -1821,6 +1829,14 @@
    "nome": "Yuri",
    "tipo": "mensal",
    "valor": 55,
+   "pago": false
+  },
+  "2026-12__yuri__unif1": {
+   "mes": "2026-12",
+   "nome": "Yuri",
+   "tipo": "uniforme",
+   "parcela": 1,
+   "valor": 15,
    "pago": false
   }
  },
@@ -2072,5 +2088,5 @@
    }
   }
  },
- "atualizadoEm": "02/12/2026 14:39"
+ "atualizadoEm": "02/12/2026 14:45"
 }
