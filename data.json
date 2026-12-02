@@ -907,6 +907,14 @@
    "tipo": "avulso",
    "valor": 20
   },
+  "2026-11__danilo__av0212d": {
+   "mes": "2026-11",
+   "nome": "Duff",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true,
+   "forma": "dinheiro"
+  },
   "2026-11__danilo__av0311b": {
    "mes": "2026-11",
    "nome": "Duff",
@@ -1362,6 +1370,14 @@
    "pixRef": "pxpet1011b",
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-11__rafael__av0212r": {
+   "mes": "2026-11",
+   "nome": "Rafael",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true,
+   "forma": "dinheiro"
   },
   "2026-11__serginho": {
    "forma": "dinheiro",
