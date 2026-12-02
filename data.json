@@ -2008,7 +2008,51 @@
     "tl": "b"
    },
    "mes": "2026-11"
+  },
+  "2026-12": {
+   "mes": "2026-12",
+   "fixos": [
+    {
+     "nome": "Alê",
+     "obs": "Goleiro",
+     "time": "r"
+    },
+    {
+     "nome": "Caito",
+     "obs": "",
+     "time": "r"
+    },
+    {
+     "nome": "Severo",
+     "obs": "Goleiro",
+     "time": "b"
+    }
+   ],
+   "mapa": {
+    "patinha": "r",
+    "liminha": "r",
+    "fernando": "r",
+    "henrique": "r",
+    "davidson": "r",
+    "felipe": "r",
+    "peterson": "r",
+    "gilliard": "r",
+    "elias": "r",
+    "aldo": "r",
+    "tl": "r",
+    "leandro": "b",
+    "nicanor": "b",
+    "deda": "b",
+    "serginho": "b",
+    "nando": "b",
+    "marcao": "b",
+    "dirceu": "b",
+    "anderson": "b",
+    "carioca": "b",
+    "aranha": "b",
+    "dieguinho": "b"
+   }
   }
  },
- "atualizadoEm": "02/12/2026 14:00"
+ "atualizadoEm": "02/12/2026 14:37"
 }
