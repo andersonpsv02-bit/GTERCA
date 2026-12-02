@@ -1459,17 +1459,19 @@
   "2026-12__anderson": {
    "mes": "2026-12",
    "nome": "Anderson",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "forma": "pix"
   },
   "2026-12__anderson__unif2": {
    "mes": "2026-12",
    "nome": "Anderson",
-   "pago": false,
+   "pago": true,
    "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "forma": "pix"
   },
   "2026-12__aranha": {
    "mes": "2026-12",
@@ -2111,5 +2113,5 @@
    }
   }
  },
- "atualizadoEm": "02/12/2026 14:55"
+ "atualizadoEm": "02/12/2026 14:56"
 }
