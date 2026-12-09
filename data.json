@@ -1642,9 +1642,13 @@
   "2026-12__felipe": {
    "mes": "2026-12",
    "nome": "Felipe",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "forma": "pix",
+   "pixDe": "Felipe dos Anjos Constança",
+   "pixData": "08 dez",
+   "pixRef": "pxt0mrun3m"
   },
   "2026-12__felipe__unif2": {
    "mes": "2026-12",
@@ -2181,5 +2185,5 @@
    "mes": "2026-12"
   }
  },
- "atualizadoEm": "09/12/2026 17:36"
+ "atualizadoEm": "09/12/2026 17:42"
 }
