@@ -1468,17 +1468,25 @@
   "2026-12__aranha": {
    "mes": "2026-12",
    "nome": "Aranha",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "forma": "pix",
+   "pixDe": "LUCIANO CARDOSO BARBOSA",
+   "pixData": "09 dez",
+   "pixRef": "px1ryc1zj3m"
   },
   "2026-12__aranha__unif2": {
    "mes": "2026-12",
    "nome": "Aranha",
-   "pago": false,
+   "pago": true,
    "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "forma": "pix",
+   "pixDe": "LUCIANO CARDOSO BARBOSA",
+   "pixData": "09 dez",
+   "pixRef": "px1ryc1zj3m"
   },
   "2026-12__carioca": {
    "mes": "2026-12",
@@ -1498,17 +1506,25 @@
   "2026-12__davidson": {
    "mes": "2026-12",
    "nome": "Davidson",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "forma": "pix",
+   "pixDe": "Davidson Ribeiro Eufrasio",
+   "pixData": "08 dez",
+   "pixRef": "pxhxbxkd3m"
   },
   "2026-12__davidson__unif2": {
    "mes": "2026-12",
    "nome": "Davidson",
-   "pago": false,
+   "pago": true,
    "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "forma": "pix",
+   "pixDe": "Davidson Ribeiro Eufrasio",
+   "pixData": "08 dez",
+   "pixRef": "pxhxbxkd3m"
   },
   "2026-12__deda": {
    "forma": "pix",
@@ -1557,17 +1573,25 @@
   "2026-12__dieguinho": {
    "mes": "2026-12",
    "nome": "Dieguinho",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "forma": "pix",
+   "pixDe": "Diego de Jesus Ferreira",
+   "pixData": "08 dez",
+   "pixRef": "px1kh1ybs3m"
   },
   "2026-12__dieguinho__unif2": {
    "mes": "2026-12",
    "nome": "Dieguinho",
-   "pago": false,
+   "pago": true,
    "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "forma": "pix",
+   "pixDe": "Diego de Jesus Ferreira",
+   "pixData": "08 dez",
+   "pixRef": "px1kh1ybs3m"
   },
   "2026-12__dirceu": {
    "mes": "2026-12",
@@ -1948,6 +1972,7 @@
    "juiz": 320,
    "juizPago": false,
    "juizPagos": [
+    100,
     100
    ],
    "mes": "2026-12",
@@ -2123,5 +2148,5 @@
    "mes": "2026-12"
   }
  },
- "atualizadoEm": "09/12/2026 17:33"
+ "atualizadoEm": "09/12/2026 17:34"
 }
