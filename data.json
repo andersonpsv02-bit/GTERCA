@@ -1699,6 +1699,17 @@
    "tipo": "uniforme",
    "valor": 15
   },
+  "2026-12__guilherme__av0812g": {
+   "mes": "2026-12",
+   "nome": "Guilherme",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true,
+   "forma": "pix",
+   "pixDe": "Marcos Lima da Silva",
+   "pixData": "08 dez",
+   "pixRef": "px1u32o373m"
+  },
   "2026-12__henrique": {
    "mes": "2026-12",
    "nome": "Henrique",
@@ -1713,6 +1724,17 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__hudson__av0812h": {
+   "mes": "2026-12",
+   "nome": "Hudson",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true,
+   "forma": "pix",
+   "pixDe": "Hudson de Oliveira Lima",
+   "pixData": "08 dez",
+   "pixRef": "px171tvqy3m"
   },
   "2026-12__junior": {
    "mes": "2026-12",
@@ -1758,6 +1780,17 @@
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
+  },
+  "2026-12__luiz-mozer__av0812l": {
+   "mes": "2026-12",
+   "nome": "Luiz Mozer",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true,
+   "forma": "pix",
+   "pixDe": "LUIZ MOZER CARVALHO ALVES",
+   "pixData": "08 dez",
+   "pixRef": "pxzysd9a3m"
   },
   "2026-12__marcao": {
    "mes": "2026-12",
@@ -2148,5 +2181,5 @@
    "mes": "2026-12"
   }
  },
- "atualizadoEm": "09/12/2026 17:34"
+ "atualizadoEm": "09/12/2026 17:36"
 }
