@@ -920,7 +920,7 @@
    "nome": "Deda",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 1
   },
   "2026-11__denys__av1011a": {
@@ -1516,14 +1516,6 @@
    "valor": 55,
    "pago": false
   },
-  "2026-12__gilliard__unif2": {
-   "mes": "2026-12",
-   "nome": "Gilliard",
-   "tipo": "uniforme",
-   "valor": 15,
-   "pago": false,
-   "parcela": 2
-  },
   "2026-12__guilherme__av0812g": {
    "mes": "2026-12",
    "nome": "Guilherme",
@@ -1754,7 +1746,7 @@
   "2027-01": {
    "bola": 0,
    "bolaPago": false,
-   "juiz": 320,
+   "juiz": 400,
    "juizPago": false,
    "mes": "2027-01",
    "quadra": 750,
@@ -1774,7 +1766,7 @@
   "2026-12": {
    "bola": 0,
    "bolaPago": false,
-   "juiz": 320,
+   "juiz": 500,
    "juizPago": false,
    "juizPagos": [
     100,
@@ -1841,5 +1833,5 @@
   "2026-12",
   "2027-01"
  ],
- "atualizadoEm": "2026-12-10T11:21"
+ "atualizadoEm": "2026-12-10T11:55"
 }
