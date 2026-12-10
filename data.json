@@ -1436,7 +1436,7 @@
   "2026-12__aldo": {
    "mes": "2026-12",
    "nome": "Aldo",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
    "valor": 55
   },
@@ -1799,14 +1799,14 @@
   "2026-12__marcao": {
    "mes": "2026-12",
    "nome": "Marcão",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
    "valor": 55
   },
   "2026-12__marcao__unif2": {
    "mes": "2026-12",
    "nome": "Marcão",
-   "pago": false,
+   "pago": true,
    "parcela": 2,
    "tipo": "uniforme",
    "valor": 15
@@ -1922,7 +1922,7 @@
   "2026-12__yuri": {
    "mes": "2026-12",
    "nome": "Yuri",
-   "pago": false,
+   "pago": true,
    "tipo": "mensal",
    "valor": 55
   },
@@ -2185,5 +2185,5 @@
    "mes": "2026-12"
   }
  },
- "atualizadoEm": "09/12/2026 17:42"
+ "atualizadoEm": "2026-12-09T21:12"
 }
