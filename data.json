@@ -1509,13 +1509,6 @@
    "pago": false,
    "parcela": 2
   },
-  "2026-12__gilliard": {
-   "mes": "2026-12",
-   "nome": "Gilliard",
-   "tipo": "mensal",
-   "valor": 55,
-   "pago": false
-  },
   "2026-12__guilherme__av0812g": {
    "mes": "2026-12",
    "nome": "Guilherme",
@@ -1833,5 +1826,5 @@
   "2026-12",
   "2027-01"
  ],
- "atualizadoEm": "2026-12-10T11:55"
+ "atualizadoEm": "2026-12-10T11:59"
 }
