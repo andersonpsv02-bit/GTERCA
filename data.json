@@ -3,1947 +3,1762 @@
   "2026-07__anderson": {
    "mes": "2026-07",
    "nome": "Anderson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__aranha": {
    "mes": "2026-07",
    "nome": "Aranha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__davidson": {
    "mes": "2026-07",
    "nome": "Davidson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__deda": {
    "mes": "2026-07",
    "nome": "Deda",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
-  },
-  "2026-07__diego-suares": {
-   "mes": "2026-07",
-   "nome": "Diego Suares",
-   "pago": true,
-   "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__diego": {
    "mes": "2026-07",
    "nome": "Diego",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
+  },
+  "2026-07__diego-suares": {
+   "mes": "2026-07",
+   "nome": "Diego Suares",
+   "tipo": "mensal",
+   "valor": 55,
+   "pago": true
   },
   "2026-07__dirceu": {
    "mes": "2026-07",
    "nome": "Dirceu",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__elias": {
    "mes": "2026-07",
    "nome": "Elias",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 15
+   "valor": 15,
+   "pago": true
   },
   "2026-07__felipe": {
    "mes": "2026-07",
    "nome": "Felipe",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__fernando": {
    "mes": "2026-07",
    "nome": "Fernando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__gilliard": {
    "mes": "2026-07",
    "nome": "Gilliard",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__igor": {
    "mes": "2026-07",
    "nome": "Igor",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 15
+   "valor": 15,
+   "pago": true
   },
   "2026-07__junior": {
    "mes": "2026-07",
    "nome": "Junior",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__leandro": {
    "mes": "2026-07",
    "nome": "Leandro",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__manica": {
    "mes": "2026-07",
    "nome": "Manica",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__marcao": {
    "mes": "2026-07",
    "nome": "Marcão",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__nando": {
    "mes": "2026-07",
    "nome": "Nando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__neto": {
    "mes": "2026-07",
    "nome": "Neto",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 110
+   "valor": 110,
+   "pago": true
   },
   "2026-07__peterson": {
    "mes": "2026-07",
    "nome": "Peterson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 60
+   "valor": 60,
+   "pago": true
   },
   "2026-07__rafael-n": {
    "mes": "2026-07",
    "nome": "Rafael N.",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 15
+   "valor": 15,
+   "pago": true
   },
   "2026-07__tl": {
    "mes": "2026-07",
    "nome": "TL",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-07__vinicius": {
    "mes": "2026-07",
    "nome": "Vinicius",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__amigo-do-liminha": {
    "mes": "2026-08",
    "nome": "Amigo do liminha",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__anderson": {
    "mes": "2026-08",
    "nome": "Anderson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__aranha": {
    "mes": "2026-08",
    "nome": "Aranha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__bahia-amigo-do-nando": {
    "mes": "2026-08",
    "nome": "Bahia (amigo do Nando)",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__caito": {
    "mes": "2026-08",
    "nome": "Caito",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__davidson": {
    "mes": "2026-08",
    "nome": "Davidson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__deda": {
    "mes": "2026-08",
    "nome": "Deda",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__deddy": {
    "mes": "2026-08",
    "nome": "Deddy",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__diego-miller": {
    "mes": "2026-08",
    "nome": "Diego Miller",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__dirceu": {
    "mes": "2026-08",
    "nome": "Dirceu",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__elias": {
    "mes": "2026-08",
    "nome": "Elias",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__felipe": {
    "mes": "2026-08",
    "nome": "Felipe",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__fernando": {
    "mes": "2026-08",
    "nome": "Fernando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__filho-do-ivan": {
    "mes": "2026-08",
    "nome": "Filho do Ivan",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__gilliard": {
    "mes": "2026-08",
    "nome": "Gilliard",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__henrique-filho-do-felipe": {
    "mes": "2026-08",
    "nome": "Henrique (filho do Felipe",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__ivan": {
    "mes": "2026-08",
    "nome": "Ivan",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-08__junior": {
    "mes": "2026-08",
    "nome": "Junior",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__leandro": {
    "mes": "2026-08",
    "nome": "Leandro",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__liminha": {
    "mes": "2026-08",
    "nome": "Liminha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 30
+   "valor": 30,
+   "pago": true
   },
   "2026-08__lucas-amigo-do-severo": {
    "mes": "2026-08",
    "nome": "Lucas (amigo do Severo)",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__marcao": {
    "mes": "2026-08",
    "nome": "Marcão",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__nando": {
    "mes": "2026-08",
    "nome": "Nando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__neto": {
    "mes": "2026-08",
    "nome": "Neto",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 0
+   "valor": 0,
+   "pago": true
   },
   "2026-08__peterson": {
    "mes": "2026-08",
    "nome": "Peterson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-08__tl": {
    "mes": "2026-08",
    "nome": "TL",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 60
+   "valor": 60,
+   "pago": true
   },
   "2026-08__wando": {
    "mes": "2026-08",
    "nome": "Wando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__amigo-deda": {
    "mes": "2026-09",
    "nome": "Amigo Deda",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__amigo-luciano": {
    "mes": "2026-09",
    "nome": "Amigo Luciano",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__anderson": {
    "mes": "2026-09",
    "nome": "Anderson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__aranha": {
    "mes": "2026-09",
    "nome": "Aranha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__bruno-tl": {
    "mes": "2026-09",
    "nome": "Bruno (TL)",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__caito": {
    "mes": "2026-09",
    "nome": "Caito",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__davidson": {
    "mes": "2026-09",
    "nome": "Davidson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__deda": {
    "mes": "2026-09",
    "nome": "Deda",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__dedy": {
    "mes": "2026-09",
    "nome": "Dedy",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__diego-miller": {
    "mes": "2026-09",
    "nome": "Diego Miller",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__dirceu": {
    "mes": "2026-09",
    "nome": "Dirceu",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__elias": {
    "mes": "2026-09",
    "nome": "Elias",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__felipe": {
    "mes": "2026-09",
    "nome": "Felipe",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__fernando": {
    "mes": "2026-09",
    "nome": "Fernando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__gilliard": {
    "mes": "2026-09",
    "nome": "Gilliard",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__guilherme-tio": {
    "mes": "2026-09",
    "nome": "Guilherme (Tio)",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__henrique": {
    "mes": "2026-09",
    "nome": "Henrique",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__henrique__muomz8yvlqeo": {
    "mes": "2026-09",
    "nome": "Henrique",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__hugo-deda": {
    "mes": "2026-09",
    "nome": "Hugo (Deda)",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__ithalo-maia": {
    "mes": "2026-09",
    "nome": "Ithalo Maia",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__ithalo-maia__muhmk1ovyllz": {
    "mes": "2026-09",
    "nome": "Ithalo Maia",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__ithalo-maia__muhmld5rccsi": {
    "mes": "2026-09",
    "nome": "Ithalo maia",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__junior": {
    "mes": "2026-09",
    "nome": "Junior",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__leandro": {
    "mes": "2026-09",
    "nome": "Leandro",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__liminha": {
    "mes": "2026-09",
    "nome": "Liminha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 66
+   "valor": 66,
+   "pago": true
   },
   "2026-09__lincoln-elias__muomztzbwq1d": {
    "mes": "2026-09",
    "nome": "Lincoln (Elias)",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__marcao": {
    "mes": "2026-09",
    "nome": "Marcão",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__nando": {
    "mes": "2026-09",
    "nome": "Nando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__patinha": {
    "mes": "2026-09",
    "nome": "Patinha",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__patinha__muomz3oc5h55": {
    "mes": "2026-09",
    "nome": "Patinha",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__peterson": {
    "mes": "2026-09",
    "nome": "Peterson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__rafael": {
    "mes": "2026-09",
    "nome": "Rafael",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__serginho__muomzj66hg4y": {
    "mes": "2026-09",
    "nome": "Serginho",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-09__tl": {
    "mes": "2026-09",
    "nome": "TL",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-09__william": {
    "mes": "2026-09",
    "nome": "William",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-10__aldo": {
    "mes": "2026-10",
    "nome": "Aldo",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__amigo-do-sergio__mvi8o99nr5cj": {
    "mes": "2026-10",
    "nome": "amigo do Sergio",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-10__anderson": {
    "mes": "2026-10",
    "nome": "Anderson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__aranha": {
    "mes": "2026-10",
    "nome": "Aranha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__bruno": {
    "mes": "2026-10",
    "nome": "Bruno",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__caito": {
    "mes": "2026-10",
    "nome": "Caito",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__carioca__a27out01": {
    "mes": "2026-10",
    "nome": "Carioca",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-10__davidson": {
    "mes": "2026-10",
    "nome": "Davidson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__deda": {
    "mes": "2026-10",
    "nome": "Deda",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__denys__mv2walx915fs": {
    "mes": "2026-10",
    "nome": "Denys",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-10__denys__mvh6jcaslzht": {
    "mes": "2026-10",
    "nome": "Denys",
-   "pago": false,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": false
   },
   "2026-10__diego-miller": {
    "mes": "2026-10",
    "nome": "Diego Miller",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__dirceu": {
    "mes": "2026-10",
    "nome": "Dirceu",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__elias": {
    "mes": "2026-10",
    "nome": "Elias",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__felipe": {
    "mes": "2026-10",
    "nome": "Felipe",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__fernando": {
    "mes": "2026-10",
    "nome": "Fernando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__gilliard": {
    "mes": "2026-10",
    "nome": "Gilliard",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 66
-  },
-  "2026-10__henrique-amigo-do-deda__a27out02": {
-   "mes": "2026-10",
-   "nome": "Henrique (amigo do Deda)",
-   "pago": true,
-   "tipo": "avulso",
-   "valor": 20
+   "valor": 66,
+   "pago": true
   },
   "2026-10__henrique": {
    "mes": "2026-10",
    "nome": "Henrique",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
+  },
+  "2026-10__henrique-amigo-do-deda__a27out02": {
+   "mes": "2026-10",
+   "nome": "Henrique (amigo do Deda)",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true
   },
   "2026-10__jhonatan__mvh6t6j3y32r": {
    "mes": "2026-10",
    "nome": "Jhonatan",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 40
+   "valor": 40,
+   "pago": true
   },
   "2026-10__junior": {
    "mes": "2026-10",
    "nome": "Junior",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__leandro": {
    "mes": "2026-10",
    "nome": "Leandro",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__liminha": {
    "mes": "2026-10",
    "nome": "Liminha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 25
+   "valor": 25,
+   "pago": true
   },
   "2026-10__marcao": {
    "mes": "2026-10",
    "nome": "Marcão",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__nando": {
    "mes": "2026-10",
    "nome": "Nando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__patinha": {
    "mes": "2026-10",
    "nome": "Patinha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__peterson": {
    "mes": "2026-10",
    "nome": "Peterson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__serginho": {
    "mes": "2026-10",
    "nome": "Serginho",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__soares__mvi8oj5tzgeq": {
    "mes": "2026-10",
    "nome": "Soares",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-10__tl": {
    "mes": "2026-10",
    "nome": "TL",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-10__vanderlei__a03nov01": {
    "mes": "2026-10",
    "nome": "Wanderley (Neto)",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-10__vilson__mvi8of3bpob9": {
-   "forma": "pix",
    "mes": "2026-10",
    "nome": "Vilson",
-   "pago": true,
-   "pixData": "30 nov",
-   "pixDe": "Anderson (repasse do Vilson)",
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__aldo": {
    "mes": "2026-11",
    "nome": "Aldo",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__aldo__unif1": {
    "mes": "2026-11",
    "nome": "Aldo",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__anderson": {
    "mes": "2026-11",
    "nome": "Anderson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__anderson__unif1": {
    "mes": "2026-11",
    "nome": "Anderson",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__aranha": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Aranha",
-   "pago": true,
-   "pixData": "09 nov",
-   "pixDe": "LUCIANO CARDOSO BARBOSA",
-   "pixRef": "pxaww2x03m",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__aranha__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Aranha",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "09 nov",
-   "pixDe": "LUCIANO CARDOSO BARBOSA",
-   "pixRef": "px10hu4v53m",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__carioca": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Carioca",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "Luiz Eduardo Carvalho Marcelino",
-   "pixRef": "pxcar1011a",
    "tipo": "mensal",
-   "valor": 65
+   "valor": 65,
+   "pago": true
   },
   "2026-11__carioca__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Carioca",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "Luiz Eduardo Carvalho Marcelino",
-   "pixRef": "pxcar1011b",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__caua__av1011c": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Cauã",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__danilo__av0212d": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Duff",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__danilo__av0311b": {
    "mes": "2026-11",
    "nome": "Duff",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__davidson": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Davidson",
-   "pago": true,
-   "pixData": "17 nov",
-   "pixDe": "Davidson Ribeiro Eufrasio",
-   "pixRef": "px1ipqgx23m",
    "tipo": "mensal",
-   "valor": 70
+   "valor": 70,
+   "pago": true
   },
   "2026-11__davidson__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Davidson",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "17 nov",
-   "pixDe": "Davidson Ribeiro Eufrasio",
-   "pixRef": "px1a02gae3m",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__deda": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Deda",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "56.959.525 JHEFFERSON DE SOUSA SILVA",
-   "pixRef": "pxded1011a",
    "tipo": "mensal",
-   "valor": 60
+   "valor": 60,
+   "pago": true
   },
   "2026-11__deda__unif1": {
    "mes": "2026-11",
    "nome": "Deda",
-   "pago": false,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 1
   },
   "2026-11__denys__av1011a": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Denys",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "DENYS DA SILVA CARVALHO",
-   "pixRef": "pxden1011a",
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__diego-miller": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Diego Miller",
-   "pago": true,
-   "pixData": "01 dez",
-   "pixDe": "Diego Xavier Dos Santos",
-   "pixRef": "px1jo3n4q3m",
    "tipo": "mensal",
-   "valor": 66
+   "valor": 66,
+   "pago": true
   },
   "2026-11__diego-miller__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Diego Miller",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "01 dez",
-   "pixDe": "Diego Xavier Dos Santos",
-   "pixRef": "px1jo3n4q3m",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__dieguinho": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Dieguinho",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "DIEGO DE JESUS FERREIRA",
-   "pixRef": "pxdie1011a",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__dieguinho__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Dieguinho",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "DIEGO DE JESUS FERREIRA",
-   "pixRef": "pxdie1011b",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__dirceu": {
    "mes": "2026-11",
    "nome": "Dirceu",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__dirceu__unif1": {
    "mes": "2026-11",
    "nome": "Dirceu",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__edson__av1711b": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Edson",
-   "pago": true,
-   "pixData": "18 nov",
-   "pixDe": "EDSON FLORENCIO",
-   "pixRef": "px1apcudp3m",
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__elias": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Elias",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__elias__unif1": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Elias",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
-  },
-  "2026-11__felipe-dos-anjos__av1711a": {
-   "forma": "pix",
-   "mes": "2026-11",
-   "nome": "Felipe dos Anjos",
+   "valor": 15,
    "pago": true,
-   "pixData": "17 nov",
-   "pixDe": "Felipe dos Anjos Constança",
-   "pixRef": "pxgfnywl3m",
-   "tipo": "avulso",
-   "valor": 20
+   "parcela": 1
   },
   "2026-11__felipe": {
    "mes": "2026-11",
    "nome": "Felipe",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
+  },
+  "2026-11__felipe-dos-anjos__av1711a": {
+   "mes": "2026-11",
+   "nome": "Felipe dos Anjos",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true
   },
   "2026-11__felipe__unif1": {
    "mes": "2026-11",
    "nome": "Felipe",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__fernando": {
    "mes": "2026-11",
    "nome": "Fernando",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__fernando__unif1": {
    "mes": "2026-11",
    "nome": "Fernando",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__garcia__av0311g": {
    "mes": "2026-11",
    "nome": "Garcia",
-   "pago": false,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": false
   },
   "2026-11__gilliard": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Gilliard",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "GILLIARD RODRIGUES DOS SANTOS",
-   "pixRef": "pxgil1011a",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__gilliard__doa1011": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Gilliard",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "GILLIARD RODRIGUES DOS SANTOS",
-   "pixRef": "pxgil1011d",
    "tipo": "doacao",
-   "valor": 100
+   "valor": 100,
+   "pago": true
   },
   "2026-11__gilliard__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Gilliard",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "GILLIARD RODRIGUES DOS SANTOS",
-   "pixRef": "pxgil1011b",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__guilherme__av1011a": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Guilherme",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "Marcos Lima da Silva",
-   "pixRef": "pxgui1011a",
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__henrique": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Henrique",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "Henrique Maia Augusto",
-   "pixRef": "pxhen1011a",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__henrique__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Henrique",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "Henrique Maia Augusto",
-   "pixRef": "pxhen1011b",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__ithalo__av0311f": {
    "mes": "2026-11",
    "nome": "Ithalo",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__jone__av1011j": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Jone",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__junior": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Junior",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "Imanuel Carlos Sergio Junior",
-   "pixRef": "pxjun1011a",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__junior__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Junior",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "Imanuel Carlos Sergio Junior",
-   "pixRef": "pxjun1011b",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__leandro": {
    "mes": "2026-11",
    "nome": "Leandro",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__leandro__unif1": {
    "mes": "2026-11",
    "nome": "Leandro",
-   "pago": false,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__liminha": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Liminha",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "David Gonçalves Lima",
-   "pixRef": "px1oyr2xi3m",
    "tipo": "mensal",
-   "valor": 60
+   "valor": 60,
+   "pago": true
   },
   "2026-11__liminha__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Liminha",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "David Gonçalves Lima",
-   "pixRef": "px1coy8k43m",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__marcao": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Marcão",
-   "pago": true,
-   "pixData": "09 nov",
-   "pixDe": "MARCOS LIMA DA SILVA",
-   "pixRef": "px1uav6vh3m",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__marcao__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Marcão",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "09 nov",
-   "pixDe": "MARCOS LIMA DA SILVA",
-   "pixRef": "px17n3w173m",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__nando": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Nando",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "Luiz Fernando Santos de Farias",
-   "pixRef": "pxnan1011a",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__nando__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Nando",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "Luiz Fernando Santos de Farias",
-   "pixRef": "pxnan1011b",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__neves__av1011n": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Neves",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__nicanor": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Nicanor",
-   "obs": "R$ 70 (mensal + uniforme) = R$ 20 na semana passada + R$ 20 em dinheiro em 10/11 + R$ 30 no Pix de 10/11",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__nicanor__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Nicanor",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "HENRIQUE DOMINGOS JOSE DOS SANTOS",
-   "pixRef": "pxnic1011u",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__patinha": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Patinha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__patinha__unif1": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Patinha",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__peterson": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Peterson",
-   "pago": true,
-   "pixData": "10 nov",
-   "pixDe": "PETERSON NUNES DOS SANTOS",
-   "pixRef": "pxpet1011a",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__peterson__unif1": {
-   "forma": "pix",
    "mes": "2026-11",
    "nome": "Peterson",
-   "pago": true,
-   "parcela": 1,
-   "pixData": "10 nov",
-   "pixDe": "PETERSON NUNES DOS SANTOS",
-   "pixRef": "pxpet1011b",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__rafael__av0212r": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Rafael",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__serginho": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Serginho",
-   "obs": "R$ 70 (mensal + uniforme) = R$ 30 por Pix em outra conta na semana passada + R$ 40 em dinheiro em 10/11",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__serginho__unif1": {
-   "forma": "dinheiro",
    "mes": "2026-11",
    "nome": "Serginho",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__suarez__av0311d": {
    "mes": "2026-11",
    "nome": "Suárez",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__tl": {
    "mes": "2026-11",
    "nome": "TL",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-11__tl__unif1": {
    "mes": "2026-11",
    "nome": "TL",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 1
   },
   "2026-11__vinicius__av0311c": {
    "mes": "2026-11",
    "nome": "Neves",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__wanderley-neto__av0311e": {
    "mes": "2026-11",
    "nome": "Wanderley (Neto)",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-11__wanderley-neto__unif0311": {
    "mes": "2026-11",
    "nome": "Wanderley (Neto)",
-   "pago": true,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 30
+   "valor": 30,
+   "pago": true,
+   "parcela": 1
   },
   "2026-12__aldo": {
    "mes": "2026-12",
    "nome": "Aldo",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__aldo__unif2": {
    "mes": "2026-12",
    "nome": "Aldo",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
+  },
+  "2026-12__amigo-do-leandro__av0812a": {
+   "mes": "2026-12",
+   "nome": "Amigo do Leandro",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true
   },
   "2026-12__anderson": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Anderson",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__anderson__unif2": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Anderson",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__aranha": {
    "mes": "2026-12",
    "nome": "Aranha",
-   "pago": true,
    "tipo": "mensal",
    "valor": 55,
-   "forma": "pix",
-   "pixDe": "LUCIANO CARDOSO BARBOSA",
-   "pixData": "09 dez",
-   "pixRef": "px1ryc1zj3m"
+   "pago": true
   },
   "2026-12__aranha__unif2": {
    "mes": "2026-12",
    "nome": "Aranha",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
    "valor": 15,
-   "forma": "pix",
-   "pixDe": "LUCIANO CARDOSO BARBOSA",
-   "pixData": "09 dez",
-   "pixRef": "px1ryc1zj3m"
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__carioca": {
    "mes": "2026-12",
    "nome": "Carioca",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__carioca__unif2": {
    "mes": "2026-12",
    "nome": "Carioca",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__davidson": {
    "mes": "2026-12",
    "nome": "Davidson",
-   "pago": true,
    "tipo": "mensal",
    "valor": 55,
-   "forma": "pix",
-   "pixDe": "Davidson Ribeiro Eufrasio",
-   "pixData": "08 dez",
-   "pixRef": "pxhxbxkd3m"
+   "pago": true
   },
   "2026-12__davidson__unif2": {
    "mes": "2026-12",
    "nome": "Davidson",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
    "valor": 15,
-   "forma": "pix",
-   "pixDe": "Davidson Ribeiro Eufrasio",
-   "pixData": "08 dez",
-   "pixRef": "pxhxbxkd3m"
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__deda": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Deda",
-   "pago": true,
-   "pixData": "08 dez",
-   "pixDe": "Jhefferson de Sousa Silva",
    "tipo": "mensal",
-   "valor": 60
+   "valor": 60,
+   "pago": true
   },
   "2026-12__deda__unif2": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Deda",
-   "pago": true,
-   "parcela": 2,
-   "pixData": "08 dez",
-   "pixDe": "Jhefferson de Sousa Silva",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__diego-miller": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Diego Miller",
-   "pago": true,
-   "pixData": "01 dez",
-   "pixDe": "Diego Xavier Dos Santos",
-   "pixRef": "px1jo3n4q3m",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__diego-miller__unif2": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Diego Miller",
-   "pago": true,
-   "parcela": 2,
-   "pixData": "01 dez",
-   "pixDe": "Diego Xavier Dos Santos",
-   "pixRef": "px1jo3n4q3m",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__dieguinho": {
    "mes": "2026-12",
    "nome": "Dieguinho",
-   "pago": true,
    "tipo": "mensal",
    "valor": 55,
-   "forma": "pix",
-   "pixDe": "Diego de Jesus Ferreira",
-   "pixData": "08 dez",
-   "pixRef": "px1kh1ybs3m"
+   "pago": true
   },
   "2026-12__dieguinho__unif2": {
    "mes": "2026-12",
    "nome": "Dieguinho",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
    "valor": 15,
-   "forma": "pix",
-   "pixDe": "Diego de Jesus Ferreira",
-   "pixData": "08 dez",
-   "pixRef": "px1kh1ybs3m"
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__dirceu": {
    "mes": "2026-12",
    "nome": "Dirceu",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__dirceu__unif2": {
    "mes": "2026-12",
    "nome": "Dirceu",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__duff": {
    "mes": "2026-12",
    "nome": "Duff",
    "tipo": "mensal",
    "valor": 55,
-   "pago": true,
-   "obs": "R$ 70 = R$ 20 na semana passada + R$ 50 em 08/12"
+   "pago": true
   },
   "2026-12__duff__unif1": {
    "mes": "2026-12",
    "nome": "Duff",
    "tipo": "uniforme",
-   "parcela": 1,
    "valor": 15,
-   "pago": true
+   "pago": true,
+   "parcela": 1
   },
   "2026-12__elias": {
    "mes": "2026-12",
    "nome": "Elias",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__elias__unif2": {
    "mes": "2026-12",
    "nome": "Elias",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__felipe": {
    "mes": "2026-12",
    "nome": "Felipe",
-   "pago": true,
    "tipo": "mensal",
    "valor": 55,
-   "forma": "pix",
-   "pixDe": "Felipe dos Anjos Constança",
-   "pixData": "08 dez",
-   "pixRef": "pxt0mrun3m"
+   "pago": true
   },
   "2026-12__felipe__unif2": {
    "mes": "2026-12",
    "nome": "Felipe",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__felipinho": {
    "mes": "2026-12",
    "nome": "Felipinho",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__felipinho__unif1": {
    "mes": "2026-12",
    "nome": "Felipinho",
-   "pago": false,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 1
   },
   "2026-12__fernando": {
    "mes": "2026-12",
    "nome": "Fernando",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__fernando__unif2": {
    "mes": "2026-12",
    "nome": "Fernando",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__gilliard": {
    "mes": "2026-12",
    "nome": "Gilliard",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__gilliard__unif2": {
    "mes": "2026-12",
    "nome": "Gilliard",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__guilherme__av0812g": {
    "mes": "2026-12",
    "nome": "Guilherme",
    "tipo": "avulso",
    "valor": 20,
-   "pago": true,
-   "forma": "pix",
-   "pixDe": "Marcos Lima da Silva",
-   "pixData": "08 dez",
-   "pixRef": "px1u32o373m"
+   "pago": true
   },
   "2026-12__henrique": {
    "mes": "2026-12",
    "nome": "Henrique",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__henrique__unif2": {
    "mes": "2026-12",
    "nome": "Henrique",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__hudson__av0812h": {
    "mes": "2026-12",
    "nome": "Hudson",
    "tipo": "avulso",
    "valor": 20,
-   "pago": true,
-   "forma": "pix",
-   "pixDe": "Hudson de Oliveira Lima",
-   "pixData": "08 dez",
-   "pixRef": "px171tvqy3m"
+   "pago": true
   },
   "2026-12__junior": {
    "mes": "2026-12",
    "nome": "Junior",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__junior__unif2": {
    "mes": "2026-12",
    "nome": "Junior",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__leandro": {
    "mes": "2026-12",
    "nome": "Leandro",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__leandro__unif2": {
    "mes": "2026-12",
    "nome": "Leandro",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__liminha": {
    "mes": "2026-12",
    "nome": "Liminha",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__liminha__unif2": {
    "mes": "2026-12",
    "nome": "Liminha",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__luiz-mozer__av0812l": {
    "mes": "2026-12",
    "nome": "Luiz Mozer",
    "tipo": "avulso",
    "valor": 20,
-   "pago": true,
-   "forma": "pix",
-   "pixDe": "LUIZ MOZER CARVALHO ALVES",
-   "pixData": "08 dez",
-   "pixRef": "pxzysd9a3m"
+   "pago": true
   },
   "2026-12__marcao": {
    "mes": "2026-12",
    "nome": "Marcão",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__marcao__unif2": {
    "mes": "2026-12",
    "nome": "Marcão",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__nando": {
    "mes": "2026-12",
    "nome": "Nando",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__nando__unif2": {
    "mes": "2026-12",
    "nome": "Nando",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__nicanor": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Nicanor",
-   "pago": true,
-   "pixData": "01 dez",
-   "pixDe": "Henrique Domingos Jose dos Santos",
-   "pixRef": "px1uk59y63m",
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__nicanor__unif2": {
-   "forma": "pix",
    "mes": "2026-12",
    "nome": "Nicanor",
-   "pago": true,
-   "parcela": 2,
-   "pixData": "01 dez",
-   "pixDe": "Henrique Domingos Jose dos Santos",
-   "pixRef": "px1uk59y63m",
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__patinha": {
-   "forma": "dinheiro",
    "mes": "2026-12",
    "nome": "Patinha",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__patinha__unif2": {
-   "forma": "dinheiro",
    "mes": "2026-12",
    "nome": "Patinha",
-   "pago": true,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": true,
+   "parcela": 2
   },
   "2026-12__peterson": {
    "mes": "2026-12",
    "nome": "Peterson",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__peterson__unif2": {
    "mes": "2026-12",
    "nome": "Peterson",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__rafael-n__av0812r": {
-   "forma": "dinheiro",
    "mes": "2026-12",
    "nome": "Rafael N.",
-   "pago": true,
    "tipo": "avulso",
-   "valor": 20
+   "valor": 20,
+   "pago": true
   },
   "2026-12__serginho": {
    "mes": "2026-12",
    "nome": "Serginho",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__serginho__unif2": {
    "mes": "2026-12",
    "nome": "Serginho",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__tl": {
    "mes": "2026-12",
    "nome": "TL",
-   "pago": false,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": false
   },
   "2026-12__tl__unif2": {
    "mes": "2026-12",
    "nome": "TL",
-   "pago": false,
-   "parcela": 2,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 2
   },
   "2026-12__yuri": {
    "mes": "2026-12",
    "nome": "Yuri",
-   "pago": true,
    "tipo": "mensal",
-   "valor": 55
+   "valor": 55,
+   "pago": true
   },
   "2026-12__yuri__unif1": {
    "mes": "2026-12",
    "nome": "Yuri",
-   "pago": false,
-   "parcela": 1,
    "tipo": "uniforme",
-   "valor": 15
+   "valor": 15,
+   "pago": false,
+   "parcela": 1
+  },
+  "2027-01__leandro": {
+   "mes": "2027-01",
+   "nome": "Leandro",
+   "tipo": "mensal",
+   "valor": 55,
+   "pago": true
   }
  },
  "custosFixos": {
-  "2026-07": {
+  "2026-10": {
+   "bola": 80,
+   "bolaPago": true,
+   "juiz": 320,
+   "juizPago": true,
+   "mes": "2026-10",
+   "quadra": 750,
+   "quadraPago": true,
+   "semBola": false
+  },
+  "2027-01": {
    "bola": 0,
    "bolaPago": false,
    "juiz": 320,
-   "juizPago": true,
-   "mes": "2026-07",
+   "juizPago": false,
+   "mes": "2027-01",
    "quadra": 750,
-   "quadraPago": true,
+   "quadraPago": false,
    "semBola": true
   },
   "2026-08": {
@@ -1956,22 +1771,26 @@
    "quadraPago": true,
    "semBola": true
   },
+  "2026-12": {
+   "bola": 0,
+   "bolaPago": false,
+   "juiz": 320,
+   "juizPago": false,
+   "juizPagos": [
+    100,
+    100
+   ],
+   "mes": "2026-12",
+   "quadra": 750,
+   "quadraPago": false,
+   "semBola": true
+  },
   "2026-09": {
    "bola": 100,
    "bolaPago": true,
    "juiz": 400,
    "juizPago": true,
    "mes": "2026-09",
-   "quadra": 750,
-   "quadraPago": true,
-   "semBola": false
-  },
-  "2026-10": {
-   "bola": 80,
-   "bolaPago": true,
-   "juiz": 320,
-   "juizPago": true,
-   "mes": "2026-10",
    "quadra": 750,
    "quadraPago": true,
    "semBola": false
@@ -1995,7 +1814,6 @@
    "quadraPago": true,
    "semBola": false,
    "uniforme": 960,
-   "uniformeObs": "R$ 200 do caixa + R$ 135 das primeiras parcelas + R$ 300 em 26/11 já repassados · restante conforme as parcelas de R$ 15 (nov e dez)",
    "uniformePago": false,
    "uniformePagos": [
     200,
@@ -2003,187 +1821,25 @@
     300
    ]
   },
-  "2026-12": {
+  "2026-07": {
    "bola": 0,
    "bolaPago": false,
    "juiz": 320,
-   "juizPago": false,
-   "juizPagos": [
-    100,
-    100
-   ],
-   "mes": "2026-12",
+   "juizPago": true,
+   "mes": "2026-07",
    "quadra": 750,
-   "quadraPago": false,
+   "quadraPago": true,
    "semBola": true
   }
  },
- "config": {
-  "apelidos": {
-   "mapa": {
-    "56.959.525 jhefferson de sousa silva": "deda",
-    "danilo": "duff",
-    "david goncalves lima": "liminha",
-    "denys da silva carvalho": "denys",
-    "diego vitorio": "suarez",
-    "gilliard rodrigues dos santos": "gilliard",
-    "henrique domingos": "nicanor",
-    "henrique domingos jose dos santos": "nicanor",
-    "henrique maia augusto": "henrique",
-    "imanuel carlos sergio junior": "junior",
-    "jhefferson de sousa silva": "deda",
-    "luciano cardoso barbosa": "aranha",
-    "luiz eduardo carvalho marcelino": "carioca",
-    "luiz fernando santos de farias": "nando",
-    "marcos lima da silva": "marcao",
-    "peterson nunes dos santos": "peterson",
-    "vanderlei": "wanderley-neto",
-    "wanderley": "wanderley-neto"
-   }
-  },
-  "meses": {
-   "lista": [
-    "2026-07",
-    "2026-08",
-    "2026-09",
-    "2026-10",
-    "2026-11",
-    "2026-12"
-   ]
-  }
- },
- "times": {
-  "2026-07": {
-   "mes": "2026-07",
-   "timeA": [
-    "Andi",
-    "Caito",
-    "Marcão",
-    "Diego (miller)",
-    "Neto",
-    "Vinicius",
-    "Manica",
-    "Liminha",
-    "Davidson"
-   ],
-   "timeB": [
-    "Junior",
-    "Dirceu",
-    "TL",
-    "Aranha",
-    "Nando",
-    "Fernando",
-    "Leandro",
-    "Deda",
-    "Peterson"
-   ]
-  },
-  "2026-08": {
-   "mes": "2026-08",
-   "timeA": [],
-   "timeB": []
-  },
-  "2026-09": {
-   "mes": "2026-09",
-   "timeA": [],
-   "timeB": []
-  },
-  "2026-11": {
-   "fixos": [
-    {
-     "nome": "Severo",
-     "obs": "Goleiro",
-     "time": "r"
-    },
-    {
-     "nome": "Caito",
-     "obs": "",
-     "time": "r"
-    },
-    {
-     "nome": "Alê",
-     "obs": "Goleiro",
-     "time": "b"
-    }
-   ],
-   "mapa": {
-    "aldo": "b",
-    "anderson": "r",
-    "aranha": "r",
-    "bruno": "r",
-    "carioca": "r",
-    "davidson": "r",
-    "deda": "b",
-    "diego-miller": "r",
-    "dieguinho": "r",
-    "dirceu": "r",
-    "elias": "r",
-    "felipe": "r",
-    "fernando": "b",
-    "gilliard": "r",
-    "henrique": "b",
-    "junior": "r",
-    "leandro": "b",
-    "liminha": "b",
-    "marcao": "b",
-    "nando": "r",
-    "nicanor": "b",
-    "patinha": "b",
-    "peterson": "b",
-    "serginho": "b",
-    "tl": "b"
-   },
-   "mes": "2026-11"
-  },
-  "2026-12": {
-   "fixos": [
-    {
-     "nome": "Alê",
-     "obs": "Goleiro",
-     "time": "r"
-    },
-    {
-     "nome": "Caito",
-     "obs": "",
-     "time": "r"
-    },
-    {
-     "nome": "Severo",
-     "obs": "Goleiro",
-     "time": "b"
-    }
-   ],
-   "mapa": {
-    "aldo": "r",
-    "anderson": "b",
-    "aranha": "b",
-    "carioca": "b",
-    "davidson": "r",
-    "deda": "b",
-    "diego-miller": "b",
-    "dieguinho": "b",
-    "dirceu": "b",
-    "elias": "r",
-    "felipe": "r",
-    "felipinho": "b",
-    "fernando": "r",
-    "gilliard": "r",
-    "henrique": "r",
-    "junior": "r",
-    "leandro": "b",
-    "liminha": "r",
-    "marcao": "b",
-    "nando": "b",
-    "nicanor": "b",
-    "patinha": "r",
-    "peterson": "r",
-    "serginho": "b",
-    "tl": "r",
-    "yuri": "r",
-    "duff": "b"
-   },
-   "mes": "2026-12"
-  }
- },
- "atualizadoEm": "2026-12-09T21:12"
+ "meses": [
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11",
+  "2026-12",
+  "2027-01"
+ ],
+ "atualizadoEm": "2026-12-10T11:21"
 }

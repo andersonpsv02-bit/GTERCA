@@ -2,1308 +2,167 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caixa da Gdeterca</title>
-<meta name="robots" content="noindex">
+<meta name="description" content="Caixa dos Guerreiros de Terça: saldo, quem está devendo e o que falta pagar.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Caixa da Gdeterca">
+<meta property="og:description" content="Saldo do caixa, quem está devendo e o que falta pagar no mês.">
+<meta property="og:image" content="escudo.jpg">
+<style>
+/* Tema Command Center (Design System "Temas de Dashboard"), destaque dourado do escudo */
+:root{
+  --bg:#0b0d10; --surface:#16191d; --raised:#1f2328; --border:#2c3239;
+  --ink:#e6edf3; --muted:#8b96a3;
+  --gold:#f5b83d; --ok:#3ccf8e; --bad:#f2545b; --cyan:#2ee6e6;
+  --r:12px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(600px 320px at 50% -80px,rgba(245,184,61,.16),transparent 70%),var(--bg);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;gap:14px;padding:6px 0 4px}
+header img{width:76px;height:auto;border-radius:14px;flex:0 0 auto;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+header h1{margin:0;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:.01em}
+header h1 span{color:var(--gold)}
+header p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big{border-color:rgba(245,184,61,.45);background:linear-gradient(160deg,rgba(245,184,61,.14),rgba(245,184,61,.02) 60%),var(--surface)}
+.big .v{font-size:40px;font-weight:800;line-height:1.05;color:var(--gold);margin-top:4px;font-variant-numeric:tabular-nums}
+.big .s{font-size:13px;color:var(--muted);margin-top:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .v{font-size:24px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.duo .s{font-size:12px;color:var(--muted)}
+h2{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;font-weight:700}
+h2 b{font-size:15px;font-variant-numeric:tabular-nums}
+h2 b.bad{color:var(--bad)} h2 b.gold{color:var(--gold)}
+.sub{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--raised)}
+li:first-child{border-top:0}
+li .n{font-weight:600;min-width:0}
+li .n small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+li .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+li .val.bad{color:var(--bad)}
+.empty{padding:10px 0 2px;color:var(--ok);font-weight:600}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:12px;padding-top:18px}
+.bar{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.bar i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#ffd27a,var(--gold));min-height:3px}
+.bar.now i{box-shadow:0 0 14px rgba(245,184,61,.55)}
+.bar em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bar span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:4px}
+.err{color:var(--bad);text-align:center;padding:24px}
+@media (max-width:360px){.big .v{font-size:34px}.duo .v{font-size:20px}header img{width:62px}}
+</style>
 </head>
 <body>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    color-scheme: light;
-    --bg:#F2F1EC; --surface:#FFFFFF; --surface-2:#F7F6F1; --line:#E3E0D6; --line-soft:#F1EFE8;
-    --ink:#14161A; --ink-2:#3D424B; --muted:#5A606B;
-    --grass:#1C5A31; --grass-2:#20653A; --grass-ink:#D6E4D9;
-    --gold:#F2BE1B; --river:#C8102E; --boca:#0B2D6B;
-    --ok-bg:#E3F3E9; --ok:#1A6B42; --warn-bg:#FFF1CC; --warn:#7A5100; --warn-ink:#5A3B00; --warn-line:#E9C96B;
-    --bad:#B3261E;
-  }
-  *{box-sizing:border-box;}
-  [hidden]{display:none !important;}
-  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Work Sans', system-ui, sans-serif; font-size:15px; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;}
-  button, input, select{font-family:inherit;}
-  .anton{font-family:'Anton', 'Arial Narrow', sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.02em;}
-  .label{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);}
-  .muted{color:var(--muted);}
-  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
-
-  /* ---------- header ---------- */
-  .top{position:relative; overflow:hidden; color:#fff; background:repeating-linear-gradient(90deg, var(--grass) 0px, var(--grass) 96px, var(--grass-2) 96px, var(--grass-2) 192px);}
-  .top .arc{position:absolute; right:-150px; top:50%; width:300px; height:300px; margin-top:-150px; border:3px solid rgba(255,255,255,.22); border-radius:50%;}
-  .top .shade{position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,18,10,.55) 0%, rgba(6,18,10,.2) 60%, rgba(6,18,10,.35) 100%);}
-  .top .net{position:absolute; top:0; bottom:0; right:0; width:62%;
-    background:repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 1.5px, transparent 1.5px 22px), repeating-linear-gradient(-45deg, rgba(255,255,255,.14) 0 1.5px, transparent 1.5px 22px);
-    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 45%); mask-image:linear-gradient(90deg, transparent 0%, #000 45%);}
-  .top .post{position:absolute; top:0; bottom:0; right:0; width:10px; background:#fff; opacity:.55;}
-  .top-in{position:relative; max-width:1120px; margin:0 auto; padding:28px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;}
-  .brand{display:flex; align-items:center; gap:20px; min-width:0;}
-  .crest{width:96px; height:110px; flex:0 0 auto; display:block;}
-  .brand .eyebrow{font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);}
-  .brand h1{margin:6px 0; font-size:46px; line-height:1;}
-  .brand .sub{font-size:14px; color:var(--grass-ink);}
-  .vs{display:flex; align-items:center; gap:14px; background:rgba(6,18,10,.45); border-radius:16px; padding:12px 18px;}
-  .vs .side{display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;}
-  .vs .x{font-family:'Anton'; font-size:18px; color:var(--gold);}
-
-  main{max-width:1120px; margin:0 auto; padding:24px 24px 56px; display:flex; flex-direction:column; gap:20px;}
-
-  /* ---------- months ---------- */
-  .months{display:flex; gap:8px; align-items:center; overflow-x:auto; padding-bottom:2px;}
-  .month{flex:0 0 auto; min-height:44px; padding:0 18px; border-radius:999px; border:2px solid #D9D6CB; background:#fff; color:var(--ink-2); font-size:14px; font-weight:600; cursor:pointer;}
-  .month.future{border-style:dashed; border-color:#B5B0A1; background:transparent;}
-  .month.active{border-color:var(--ink); background:var(--ink); color:#fff; font-weight:700;}
-  .month:focus-visible, .btn:focus-visible, .chip:focus-visible, .team-btn:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
-  .month-add{flex:0 0 auto; min-height:44px; padding:0 16px; border-radius:999px; border:2px dashed #B5B0A1; background:transparent; color:var(--muted); font-size:13px; font-weight:600; cursor:pointer;}
-  .ro-badge{margin-left:auto; flex:0 0 auto; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:8px 12px; background:#fff;}
-
-  /* ---------- due band ---------- */
-  .due{display:flex; flex-wrap:wrap; align-items:center; gap:14px 18px; background:var(--ink); color:#fff; border-radius:16px; padding:16px 20px;}
-  .due .cal{display:flex; flex-direction:column; align-items:center; justify-content:center; width:60px; height:60px; border-radius:12px; background:var(--gold); color:var(--ink); flex:0 0 auto;}
-  .due .cal b{font-family:'Anton'; font-weight:400; font-size:26px; line-height:1;}
-  .due .cal span{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em;}
-  .due .txt{display:flex; flex-direction:column; gap:3px; flex:1 1 260px;}
-  .due .txt strong{font-size:17px;}
-  .due .txt span{font-size:14px; color:#C7CBD2;}
-  .due .count{display:flex; flex-direction:column; align-items:flex-end; gap:2px;}
-  .due .count b{font-size:26px; font-weight:800; color:var(--gold);}
-  .due .count span{font-size:13px; color:#C7CBD2;}
-
-  /* ---------- kpis ---------- */
-  .kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:14px;}
-  .kpi .rows2{display:flex; flex-direction:column; gap:3px; margin-top:6px; padding-top:8px; border-top:1px solid rgba(255,255,255,.22); font-size:12.5px;}
-  .kpi .rows2 div{display:flex; justify-content:space-between; gap:8px;}
-  .kpi .rows2 b{font-weight:800;}
-  .kpi.bank{border-color:#B7A6E0;}
-  .kpi.bank .label{color:#5B3FA8;}
-  .kpi.bank .ok{color:var(--ok); font-weight:700;}
-  .kpi.bank .diff{color:var(--bad); font-weight:700;}
-  .kpi.res.pos .v{color:var(--ok);}
-  .kpi.res.neg .v{color:var(--bad);}
-  .kpi.res .tag{align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:3px 9px;}
-  .kpi.res.pos .tag{background:var(--ok-bg); color:var(--ok);}
-  .kpi.res.neg .tag{background:#FBE3E1; color:var(--bad);}
-  .kpi{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:6px; min-width:0;}
-  .kpi .v{font-size:30px; font-weight:800; line-height:1.1;}
-  .kpi .s{font-size:13px; color:var(--muted);}
-  .kpi.warn .v{color:var(--warn);}
-  .kpi.cash{background:var(--grass); border-color:var(--grass); color:#fff;}
-  .kpi.cash .label, .kpi.cash .s{color:var(--grass-ink);}
-  .kpi.cash.neg{background:var(--bad); border-color:var(--bad);}
-  .kpi.cash.neg .label, .kpi.cash.neg .s{color:#FBE3E1;}
-  .kpi .rows2.bank{border-top-style:dashed;}
-  .kpi .rows2 .bk-ok{font-weight:800;}
-  .kpi .rows2 .bk-diff{font-weight:800; background:#fff; color:var(--bad); border-radius:6px; padding:0 6px;}
-  .kpi.mes .lines{display:flex; flex-direction:column; gap:8px; margin-top:2px;}
-  .kpi.mes .ln{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:14px;}
-  .kpi.mes .ln b{font-size:20px; font-weight:800; white-space:nowrap;}
-  .kpi.mes .ln > span{min-width:0;}
-  .kpi.mes .ln small{display:block; font-size:12.5px; color:var(--muted);}
-  .kpi.mes .ln.warn b{color:var(--warn);}
-
-  /* ---------- seções recolhíveis ---------- */
-  .fold > summary{list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; min-height:44px;}
-  .fold > summary::-webkit-details-marker{display:none;}
-  .fold > summary h2{margin:0; font-size:20px;}
-  .fold > summary .sum{font-size:14px; color:var(--ink-2); flex:1 1 220px;}
-  .fold > summary .tog{margin-left:auto; font-size:13px; font-weight:700; color:var(--grass); white-space:nowrap;}
-  .fold > summary .tog::after{content:" ▾"; display:inline-block; transition:transform .15s;}
-  .fold[open] > summary .tog::after{transform:rotate(180deg);}
-  .fold > summary:focus-visible{outline:2px solid var(--grass); outline-offset:4px; border-radius:6px;}
-  .fold[open] > summary{margin-bottom:14px;}
-
-  .debts{display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:14px; padding:14px 18px; color:var(--warn-ink);}
-  .debts .t{display:flex; flex-direction:column; gap:2px; flex:1 1 260px;}
-  .debts .t strong{font-size:15px;}
-  .debts .t span{font-size:14px;}
-  .debts .v{font-size:20px; font-weight:800;}
-
-  /* ---------- cards ---------- */
-  .grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; align-items:start;}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; min-width:0;}
-  .card-pad{padding:18px 20px;}
-  .card-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:10px;}
-  .card-head h2{margin:0; font-size:20px;}
-  .team-head{position:relative; padding:16px 20px; overflow:hidden; display:flex; align-items:center; gap:12px;}
-  .team-head h2{margin:0; font-size:22px;}
-  .team-head .s{font-size:13px;}
-  .team-head.river{background:#fff; border-bottom:1px solid #ECE9DF;}
-  .team-head.river .band{position:absolute; right:-60px; top:-6px; width:200px; height:18px; background:var(--river); transform:rotate(-18deg);}
-  .team-head.river .s{color:var(--muted);}
-  .team-head.boca{background:var(--boca); color:#fff;}
-  .team-head.boca .band{position:absolute; left:0; right:0; bottom:0; height:8px; background:var(--gold);}
-  .team-head.boca .s{color:#D8E0F0;}
-  .team-head.none{background:var(--surface-2); border-bottom:1px solid #ECE9DF;}
-  .team-head > *:not(.band){position:relative;}
-
-  .rows{list-style:none; margin:0; padding:4px 0;}
-  .row{display:grid; grid-template-columns:minmax(0, 1fr) auto auto auto; gap:10px; align-items:center; padding:8px 20px; border-bottom:1px solid var(--line-soft);}
-  .row:last-child{border-bottom:none;}
-  .row .nome{font-size:15px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .row .nome small{display:block; font-size:12.5px; color:var(--muted); font-weight:400;}
-  .row .val{font-size:14px; font-weight:600; color:var(--ink-2); display:inline-flex; align-items:center; gap:2px;}
-  .val-input{width:56px; font-size:14px; font-weight:600; color:var(--ink); background:transparent; border:none; border-bottom:1px dashed #B5B0A1; text-align:right; padding:2px;}
-  .val-input:focus{outline:none; border-bottom-color:var(--ink);}
-  .chip{min-height:36px; min-width:100px; padding:0 12px; border:0; border-radius:999px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap;}
-  button.chip{cursor:pointer;}
-  .chip.ok{background:var(--ok-bg); color:var(--ok);}
-  .chip.pend{background:var(--warn-bg); color:var(--warn);}
-  .chip.none{background:#EFECE3; color:var(--muted); font-weight:600;}
-  .chip svg{width:14px; height:14px;}
-  .del{width:32px; height:32px; border:0; background:transparent; color:var(--muted); border-radius:8px; cursor:pointer; font-size:16px; line-height:1;}
-  .del:hover{background:var(--surface-2); color:var(--bad);}
-  .empty{border:2px dashed #D9D6CB; border-radius:12px; padding:22px 16px; text-align:center; display:flex; flex-direction:column; gap:4px; margin:12px 20px;}
-  .empty strong{font-size:15px;}
-  .empty span{font-size:13px; color:var(--muted); line-height:1.45;}
-
-  #teams{grid-template-columns:repeat(auto-fit, minmax(min(100%, 440px), 1fr));}
-  .uni-sum{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:14px;}
-  .uni-sum > div{background:var(--bg); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px;}
-  .uni-sum b{font-size:20px; font-weight:800;}
-  .uni-sum b.warn{color:var(--warn);} .uni-sum b.okc{color:var(--ok);}
-  .uni-sum small{font-size:12px; color:var(--muted);}
-  .uni-table{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); column-gap:24px;}
-  .uni-row{display:grid; grid-template-columns:minmax(0,1fr) repeat(var(--cols,2), 104px); gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid var(--line-soft); font-size:14px;}
-  .uni-row .nome{font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .uni-th{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
-  .uni-row .game{display:inline-flex; align-items:center; gap:4px; min-width:100px; justify-content:center;}
-  .uni-row .game svg{width:12px; height:12px;}
-  .games{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;}
-  .game{min-height:32px; padding:0 10px; border:0; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer;}
-  .game.ok{background:var(--ok-bg); color:var(--ok);}
-  .game.pend{background:var(--warn-bg); color:var(--warn);}
-
-  /* ---------- admin ---------- */
-  .admin{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 20px; display:flex; flex-direction:column; gap:14px;}
-  .admin-row{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;}
-  .field{display:flex; flex-direction:column; gap:4px; min-width:0;}
-  .field label{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
-  .field input, .field select{min-height:44px; padding:0 12px; border:1px solid #CFCBBE; border-radius:10px; background:#fff; font-size:15px; color:var(--ink);}
-  .field input:focus, .field select:focus{outline:3px solid var(--gold); outline-offset:1px;}
-  .field.grow{flex:1 1 200px;}
-  .field.small input{width:96px;}
-  .btn{min-height:44px; padding:0 18px; border-radius:10px; border:2px solid var(--ink); background:#fff; color:var(--ink); font-weight:700; font-size:14px; cursor:pointer;}
-  .btn.primary{background:var(--ink); color:#fff;}
-  .btn.gold{background:var(--gold); border-color:var(--gold); color:var(--ink);}
-  .btn.link{border:0; background:transparent; text-decoration:underline; color:var(--ink-2); font-weight:600; padding:0 8px;}
-  .btn:disabled{opacity:.45; cursor:not-allowed;}
-
-  .escalar{border-top:1px solid var(--line-soft); padding-top:14px; display:flex; flex-direction:column; gap:12px;}
-  .esc-count{display:flex; flex-wrap:wrap; gap:10px; font-size:14px; font-weight:700;}
-  .esc-count span{padding:6px 12px; border-radius:999px; background:var(--surface-2);}
-  .esc-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:6px 18px;}
-  .esc-item{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line-soft);}
-  .esc-item .n{font-weight:600;}
-  .team-pick{display:flex; gap:4px; background:var(--surface-2); padding:3px; border-radius:10px;}
-  .team-btn{min-height:38px; min-width:84px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:var(--ink-2); font-family:'Anton'; font-size:14px; letter-spacing:.05em; text-transform:uppercase; cursor:pointer;}
-  .team-btn.on.r{background:var(--river); color:#fff;}
-  .team-btn.on.b{background:var(--boca); color:var(--gold);}
-
-  /* ---------- costs ---------- */
-  .cost{display:grid; grid-template-columns:minmax(0, 1fr) auto auto; gap:12px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line-soft);}
-  .cost .n{font-size:15px; font-weight:600;}
-  .cost .n small{display:block; font-size:12.5px; color:var(--muted); font-weight:400;}
-  .cost .v{font-size:15px; font-weight:600; display:inline-flex; align-items:center; gap:2px;}
-  .cost-total{display:flex; justify-content:space-between; align-items:baseline; padding-top:12px; border-top:2px solid var(--ink); margin-top:4px;}
-  .cost-total span{font-size:14px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;}
-  .cost-total b{font-size:18px; font-weight:800;}
-  .cost-paid{display:flex; justify-content:space-between; align-items:baseline; padding-top:6px; color:var(--muted); font-size:14px;}
-  .cost-paid b{color:var(--ok); font-size:15px;}
-  .lanc{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
-  .lanc-item{display:inline-flex; align-items:center; gap:2px; background:var(--ok-bg); color:var(--ok); font-size:13px; font-weight:700; border-radius:8px; padding:2px 2px 2px 10px;}
-  .lanc-item .del{width:28px; height:28px; color:var(--ok);}
-  .lanc-add{display:inline-flex; gap:6px; align-items:center;}
-  .lanc-add input{width:84px; min-height:40px; padding:0 10px; border:1px solid #CFCBBE; border-radius:10px; font-size:14px;}
-  .lanc-add .btn{min-height:40px; padding:0 12px; font-size:13px;}
-
-  /* ---------- rules ---------- */
-  .rules-body{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px 24px;}
-  .rule{display:grid; grid-template-columns:40px minmax(0, 1fr); gap:12px; align-items:start;}
-  .rule .ic{width:40px; height:40px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; font-weight:800;}
-  .rule strong{display:block; font-size:15px; margin-bottom:2px;}
-  .rule span{font-size:14px; color:var(--ink-2); line-height:1.45;}
-  .prices{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;}
-  .price{background:var(--bg); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px;}
-  .price b{font-size:22px; font-weight:800;}
-  .price span{font-size:12.5px; color:var(--muted);}
-
-  /* ---------- history ---------- */
-  .hist{display:grid; grid-template-columns:repeat(auto-fit, minmax(72px, 1fr)); gap:10px;}
-  .hcol{display:flex; flex-direction:column; gap:8px;}
-  .hbar{height:110px; display:flex; flex-direction:column; justify-content:flex-end; border-bottom:2px solid var(--ink);}
-  .hbar i{display:block; background:var(--grass); border-radius:6px 6px 0 0; margin:0 20%;}
-  .hneg{display:block; background:var(--bad); border-radius:0 0 6px 6px; margin:-8px 20% 0;}
-  .hlab{display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center;}
-  .hlab .m{font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);}
-  .hlab .s{font-size:15px; font-weight:800;}
-  .hlab .d{font-size:12px; color:var(--muted);}
-
-  .note{text-align:center; font-size:13px; color:var(--muted); margin:0;}
-  .storage-note{text-align:center; font-size:13px; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:10px 12px;}
-
-  /* ---------- conferência PicPay ---------- */
-  .row .nome small.pix{color:#5B3FA8; font-weight:600;}
-  .row .nome small.cash{color:var(--ok); font-weight:600;}
-  .chip.busy{background:#EDE7FA; color:#5B3FA8;}
-  .ov{position:fixed; inset:0; z-index:50; background:rgba(20,22,26,.55); display:flex; align-items:flex-end; justify-content:center;
-    padding:16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));}
-  @media (min-width:640px){ .ov{align-items:center;} }
-  .sheet{width:100%; max-width:480px; max-height:min(86vh, 640px); overflow:auto; background:var(--surface); border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:14px; box-shadow:0 18px 40px rgba(0,0,0,.25);}
-  .sheet h3{margin:0; font-size:22px;}
-  .sheet .lead{margin:0; font-size:15px; color:var(--ink-2); line-height:1.45;}
-  .sheet .who{display:flex; align-items:center; gap:10px; background:var(--surface-2); border-radius:12px; padding:10px 12px; font-size:14px;}
-  .sheet .who b{font-size:16px;}
-  .sheet .spin{width:18px; height:18px; border-radius:50%; border:3px solid #D9D0F2; border-top-color:#5B3FA8; animation:spin .8s linear infinite; flex:0 0 auto;}
-  @keyframes spin{to{transform:rotate(360deg);}}
-  @media (prefers-reduced-motion:reduce){ .sheet .spin{animation:none;} }
-  .txs{display:flex; flex-direction:column; gap:6px;}
-  .txs .grp{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:4px;}
-  .tx{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:12px; cursor:pointer;}
-  .tx:has(input:checked){border-color:#5B3FA8; background:#F4F0FC;}
-  .tx input{width:18px; height:18px; accent-color:#5B3FA8; margin:0;}
-  .tx .n{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .tx .n small{display:block; font-weight:400; font-size:12.5px; color:var(--muted);}
-  .tx .a{font-weight:800;}
-  .remember{display:flex; gap:8px; align-items:flex-start; font-size:13.5px; color:var(--ink-2);}
-  .remember input{width:18px; height:18px; margin:1px 0 0; accent-color:#5B3FA8;}
-  .acts{display:flex; flex-wrap:wrap; gap:8px;}
-  .acts .btn{flex:1 1 140px;}
-  .btn.pix{background:#5B3FA8; border-color:#5B3FA8; color:#fff;}
-  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom, 0px)); z-index:60; max-width:calc(100% - 32px); background:var(--ink); color:#fff; border-radius:12px; padding:12px 16px; font-size:14px; font-weight:600; box-shadow:0 10px 24px rgba(0,0,0,.25);}
-
-
-  /* ========== Tema "Freight Verde" (Design System Temas de Dashboard) ========== */
-  :root{
-    --bg:#f7f8fa; --surface:#ffffff; --surface-2:#f1f3f6; --raised:#e8f3fd; --line:#e4e7ec; --line-soft:#eef0f3;
-    --ink:#1d2433; --ink-2:#3b4354; --muted:#5c6474;
-    --accent-1:#1e88e5; --accent-1-ink:#1565c0; --accent-2:#7cb82f; --accent-3:#1b7f3b; --accent-4:#6cb4ee;
-    --ok:#1f7a32; --ok-bg:#e7f5ea; --warn:#8a5300; --warn-ink:#6b4100; --warn-bg:#fef4e2; --warn-line:#f6cf8a; --bad:#c62828;
-    --shadow:0 1px 3px rgba(16,24,40,.08);
-  }
-  body{font-family:'Inter', 'Segoe UI', system-ui, sans-serif; font-size:14px;}
-  .label{font-size:12px; font-weight:600; letter-spacing:.05em;}
-  .card, .kpi, .admin{border-radius:12px; border-color:var(--line); box-shadow:var(--shadow);}
-  .kpi{padding:16px;}
-  .kpi .v{font-size:32px; font-weight:700;}
-  .kpi.cash{background:var(--accent-3); border-color:var(--accent-3);}
-  .kpi.cash .label, .kpi.cash .s{color:#dcefe2;}
-  .kpi.res.pos .v{color:var(--ok);} .kpi.res.neg .v{color:var(--bad);}
-  .kpi.mes .ln b{font-weight:700;}
-  .card-pad{padding:16px;}
-  .card-head h2, .fold > summary h2{font-family:'Inter', 'Segoe UI', sans-serif; font-size:16px; font-weight:600; text-transform:none; letter-spacing:0;}
-  .fold > summary .tog{color:var(--accent-1-ink);}
-  .fold > summary:focus-visible{outline-color:var(--accent-1);}
-  .month{border:1px solid var(--line); border-radius:6px; min-height:40px; font-weight:500; color:var(--ink-2); box-shadow:var(--shadow);}
-  .month.future{border:1px dashed #c3c9d3; box-shadow:none;}
-  .month.active{background:var(--accent-1); border-color:var(--accent-1); color:#fff; font-weight:600;}
-  .month:focus-visible, .btn:focus-visible, .chip:focus-visible, .team-btn:focus-visible{outline-color:var(--accent-1);}
-  .ro-badge{border-radius:6px; font-weight:600;}
-  .due{border-radius:12px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-left:4px solid var(--accent-1); box-shadow:var(--shadow);}
-  .due .txt span, .due .count span{color:var(--muted);}
-  .due .count b{color:var(--accent-1-ink);}
-  .debts{border-radius:12px;}
-  .chip{border-radius:6px; font-weight:600; min-height:34px;}
-  .chip.ok::before, .chip.pend::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex:0 0 auto;}
-  .chip.ok svg{display:none;}
-  .row{padding:8px 16px;}
-  .row .nome{font-weight:500;}
-  .team-head{padding:14px 16px;}
-  .team-head.none{background:var(--surface-2);}
-  .uni-sum > div, .price{background:var(--surface-2); border-radius:12px;}
-  .lanc-item{border-radius:6px;}
-  .btn{border-radius:8px; border-width:1px; font-weight:600;}
-  .btn.primary{background:var(--accent-1); border-color:var(--accent-1);}
-  .field input, .field select, .lanc-add input{border-color:#d0d5dd; border-radius:8px;}
-  .field input:focus, .field select:focus{outline-color:var(--accent-1);}
-  .cost-total{border-top-color:var(--ink);}
-  .hbar i{background:var(--accent-3);}
-  .hbar{border-bottom-color:var(--line);}
-  .row:hover, .cost:hover{background:#fafbfc;}
-
-
-  /* ===== Tipografia igual ao painel Recebimento de BL Original ===== */
-  :root{ --hero:"Orbitron","Chakra Petch",system-ui,sans-serif; --display:"Chakra Petch","Exo 2",system-ui,sans-serif; --body:"Exo 2",system-ui,-apple-system,"Segoe UI",sans-serif; }
-  body{font-family:var(--body); font-size:14.5px;}
-  .brand h1, .brand h1.anton{font:900 clamp(26px,3.4vw,42px)/1.08 var(--hero); letter-spacing:.015em; text-transform:uppercase; text-shadow:0 2px 6px rgba(0,0,0,.25);}
-  .brand .eyebrow{font:600 12px var(--display); letter-spacing:.3em;}
-  .brand .sub{font-family:var(--body);}
-  .vs .side{font-family:var(--display); letter-spacing:.12em;}
-  .vs .x{font-family:var(--hero); font-weight:800;}
-  .label, .kpi .label{font:700 13px var(--display); letter-spacing:.14em; text-transform:uppercase;}
-  .card-head h2, .fold > summary h2{font:700 15px var(--display); letter-spacing:.16em; text-transform:uppercase;}
-  .team-head h2, .team-head h2.anton{font:700 20px var(--display); letter-spacing:.12em; text-transform:uppercase;}
-  .kpi .v{font:800 32px/1.1 var(--hero); letter-spacing:.01em;}
-  .kpi.mes .ln b{font:800 17px var(--hero);}
-  .kpi.res .tag{font-family:var(--display); letter-spacing:.1em;}
-  .due .cal b{font:800 24px/1 var(--hero);}
-  .due .cal span{font-family:var(--display);}
-  .due .txt strong{font:700 16px var(--display); letter-spacing:.04em;}
-  .due .count b{font:800 24px var(--hero);}
-  .debts .v, .uni-sum b, .price b, .cost-total b{font-family:var(--hero); font-weight:800;}
-  .debts .t strong, .cost-total span, .uni-th, .hlab .m, .rule strong{font-family:var(--display); letter-spacing:.08em;}
-  .month, .month-add, .ro-badge, .chip, .btn, .game, .team-btn, .fold > summary .tog, .lanc-item{font-family:var(--display); letter-spacing:.05em;}
-  .chip{font-size:13.5px;}
-  .row .val, .cost .v, .hlab .s{font-family:var(--hero); font-weight:700; font-size:13px;}
-  .row .nome, .cost .n, .uni-row .nome{font-family:var(--body);}
-  .note{font-family:var(--display); letter-spacing:.04em;}
-
-
-  /* ===== Modo escuro neon (segue o celular; botão no topo troca) ===== */
-  .theme-btn{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid rgba(255,255,255,.35); border-radius:8px; background:rgba(6,18,10,.45); color:#fff; font:700 13px var(--display); letter-spacing:.08em; text-transform:uppercase; cursor:pointer;}
-  .theme-btn svg{width:18px; height:18px;}
-  .theme-btn:focus-visible{outline:2px solid #fff; outline-offset:2px;}
-  .hdr-right{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
-  :root[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:#080C14; --surface:#101725; --surface-2:#151E30; --raised:#1B2640; --line:#26324D; --line-soft:#1B2640;
-    --ink:#E9EFFA; --ink-2:#C3CDE0; --muted:#8E9CBC;
-    --accent-1:#22D8FF; --accent-1-ink:#22D8FF; --accent-3:#37FFA0;
-    --ok:#37FFA0; --ok-bg:#0E2B21; --warn:#FFD34D; --warn-ink:#FFD34D; --warn-bg:#2F2511; --warn-line:#7A6214; --bad:#FF5C8A;
-    --bd-a:rgba(0,229,255,.30);
-    --shadow:0 0 0 1px rgba(0,229,255,.14),0 0 24px -10px rgba(0,229,255,.55);
-    --glow-c:0 0 3px rgba(0,229,255,.9),0 0 13px rgba(0,229,255,.7),0 0 30px rgba(0,229,255,.4);
-    --glow-g:0 0 3px rgba(55,255,160,.9),0 0 13px rgba(55,255,160,.7),0 0 30px rgba(55,255,160,.4);
-    --glow-r:0 0 3px rgba(255,92,138,.9),0 0 13px rgba(255,92,138,.7),0 0 30px rgba(255,92,138,.4);
-    --glow-y:0 0 3px rgba(255,211,77,.9),0 0 12px rgba(255,211,77,.6);
-  }
-  :root[data-theme="dark"] body{background:var(--bg);}
-  :root[data-theme="dark"] .brand h1{text-shadow:0 0 2px rgba(255,255,255,.6),0 0 14px rgba(0,229,255,.7),0 0 36px rgba(0,229,255,.4);}
-  :root[data-theme="dark"] .card, :root[data-theme="dark"] .kpi, :root[data-theme="dark"] .admin, :root[data-theme="dark"] .due, :root[data-theme="dark"] .month, :root[data-theme="dark"] .ro-badge{border-color:var(--line); box-shadow:0 8px 24px -16px rgba(0,0,0,.8);}
-  :root[data-theme="dark"] .month, :root[data-theme="dark"] .ro-badge, :root[data-theme="dark"] .btn, :root[data-theme="dark"] .field input, :root[data-theme="dark"] .field select, :root[data-theme="dark"] .lanc-add input{background:var(--surface); color:var(--ink-2);}
-  :root[data-theme="dark"] .month.active{background:transparent; border-color:var(--accent-1); color:var(--accent-1); text-shadow:var(--glow-c); box-shadow:0 0 0 1px var(--accent-1),0 0 18px -2px rgba(0,229,255,.6);}
-  :root[data-theme="dark"] .month.future{background:transparent; border-color:#3A4A6E; box-shadow:none;}
-  :root[data-theme="dark"] .due{background:var(--surface); color:var(--ink); border-left-color:var(--accent-1);}
-  :root[data-theme="dark"] .due .count b{color:var(--accent-1); text-shadow:var(--glow-c);}
-  :root[data-theme="dark"] .due .cal{box-shadow:0 0 18px -2px rgba(242,190,27,.7);}
-  :root[data-theme="dark"] .kpi.cash{background:linear-gradient(180deg,rgba(55,255,160,.10),rgba(55,255,160,.02)),var(--surface); border-color:rgba(55,255,160,.55); box-shadow:0 0 0 1px rgba(55,255,160,.25),0 0 28px -8px rgba(55,255,160,.6);}
-  :root[data-theme="dark"] .kpi.cash .v{color:var(--ok); text-shadow:var(--glow-g);}
-  :root[data-theme="dark"] .kpi.cash .label, :root[data-theme="dark"] .kpi.cash .s{color:#A9E9C9;}
-  :root[data-theme="dark"] .kpi .rows2{border-top-color:rgba(55,255,160,.25);}
-  :root[data-theme="dark"] .kpi.res.pos .v{color:var(--ok); text-shadow:var(--glow-g);}
-  :root[data-theme="dark"] .kpi.res.neg .v{color:var(--bad); text-shadow:var(--glow-r);}
-  :root[data-theme="dark"] .kpi.res.pos .tag{box-shadow:0 0 10px -2px rgba(55,255,160,.6);}
-  :root[data-theme="dark"] .kpi.mes .ln.warn b{color:var(--warn);}
-  :root[data-theme="dark"] .debts{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn); box-shadow:0 0 22px -10px rgba(255,211,77,.6);}
-  :root[data-theme="dark"] .team-head.river{background:#FFFFFF; color:#14161A; border-bottom-color:#ECE9DF;}
-  :root[data-theme="dark"] .team-head.river .s{color:#5A606B;}
-  :root[data-theme="dark"] .team-head.river .band{box-shadow:0 0 16px rgba(255,40,60,.8);}
-  :root[data-theme="dark"] .team-head.boca{box-shadow:inset 0 -8px 18px -12px rgba(242,190,27,.8);}
-  :root[data-theme="dark"] .team-head.boca .band{box-shadow:0 0 14px rgba(242,190,27,.8);}
-  :root[data-theme="dark"] .team-head.none{background:var(--surface-2); border-bottom-color:var(--line);}
-  :root[data-theme="dark"] .chip.ok{background:var(--ok-bg); color:var(--ok); box-shadow:inset 0 0 0 1px rgba(55,255,160,.3);}
-  :root[data-theme="dark"] .chip.pend{background:var(--warn-bg); color:var(--warn); box-shadow:inset 0 0 0 1px rgba(255,211,77,.35);}
-  :root[data-theme="dark"] .chip.none{background:var(--raised); color:var(--muted);}
-  :root[data-theme="dark"] .lanc-item{background:var(--ok-bg); color:var(--ok);}
-  :root[data-theme="dark"] .row:hover, :root[data-theme="dark"] .cost:hover{background:var(--surface-2);}
-  :root[data-theme="dark"] .row .val, :root[data-theme="dark"] .cost .v{color:var(--ink-2);}
-  :root[data-theme="dark"] .cost-total{border-top-color:var(--accent-1);}
-  :root[data-theme="dark"] .uni-sum > div, :root[data-theme="dark"] .price{background:var(--surface-2);}
-  :root[data-theme="dark"] .fold > summary .tog{color:var(--accent-1);}
-  :root[data-theme="dark"] .hbar{border-bottom-color:var(--line);}
-  :root[data-theme="dark"] .hbar i{background:linear-gradient(180deg,#8CFFD0,#37FFA0 50%,#13B874); box-shadow:0 0 14px rgba(55,255,160,.5);}
-  :root[data-theme="dark"] .hneg{box-shadow:0 0 14px rgba(255,92,138,.5);}
-  :root[data-theme="dark"] .btn.primary{background:transparent; border-color:var(--accent-1); color:var(--accent-1); box-shadow:0 0 14px -3px rgba(0,229,255,.6);}
-  :root[data-theme="dark"] .row .nome small.pix{color:#B98CFF;}
-  :root[data-theme="dark"] .tx:has(input:checked){background:#241A3D;}
-  :root[data-theme="dark"] .note{color:var(--muted);}
-
-
-  /* cabeçalho: estádio à noite (modo escuro) */
-  :root[data-theme="dark"] .top{background:radial-gradient(120% 140% at 80% 0%, #10331f 0%, #0a1c13 45%, #060d0a 100%);}
-  :root[data-theme="dark"] .top .shade{background:linear-gradient(90deg, rgba(4,8,6,.6), rgba(4,8,6,0) 55%);}
-  :root[data-theme="dark"] .top .net{display:none;}
-  :root[data-theme="dark"] .top .post{display:none;}
-  :root[data-theme="dark"] .top .arc{border:2px solid rgba(55,255,160,.28);}
-  :root[data-theme="dark"] .brand h1{text-shadow:0 2px 10px rgba(0,0,0,.6);}
-  :root[data-theme="dark"] .vs{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);}
-  :root[data-theme="dark"] .theme-btn{background:rgba(255,255,255,.06);}
-  :root[data-theme="dark"] .kpi.cash{background:var(--surface); border-color:rgba(55,255,160,.45); box-shadow:0 0 0 1px rgba(55,255,160,.15),0 10px 30px -18px rgba(55,255,160,.7);}
-
-  @media (max-width:640px){
-    .top-in, main{padding-left:16px; padding-right:16px;}
-    .brand h1{font-size:34px;}
-    .crest{width:72px; height:83px;}
-    .row{padding:8px 14px; grid-template-columns:minmax(0, 1fr) auto auto;}
-    .row .val{display:none;}
-    .chip{min-width:88px;}
-    .due .count{align-items:flex-start;}
-  }
-</style>
-
-<header class="top">
-  <div class="arc" aria-hidden="true"></div>
-  <div class="shade" aria-hidden="true"></div>
-  <div class="net" aria-hidden="true"></div>
-  <div class="post" aria-hidden="true"></div>
-  <div class="top-in">
-    <div class="brand">
-      <span class="crest" role="img" aria-label="Escudo dos Guerreiros de Terça, fundado em 16/05/1999"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="100%" height="100%" aria-hidden="true" focusable="false">
-  <title>Guerreiros de Terça – 16/05/1999</title>
-  <path d="M200 26 L350 52 Q368 55 368 74 V246 Q368 362 200 436 Q32 362 32 246 V74 Q32 55 50 52 Z" fill="#0E0F10" stroke="#F4F4F2" stroke-width="11" stroke-linejoin="round"/>
-  <path d="M65.755 89.834V96.906Q65.755 97.858 65.398 98.351Q65.04099999999998 98.844 64.225 99.286Q63.30699999999999 99.796 61.572999999999986 100.18700000000001Q59.838999999999984 100.578 58.10499999999999 100.578Q54.84099999999999 100.578 52.23999999999999 99.439Q49.63899999999999 98.3 48.12599999999999 95.90299999999999Q46.612999999999985 93.506 46.612999999999985 89.732Q46.612999999999985 86.128 48.14299999999999 83.697Q49.67299999999999 81.26599999999999 52.27399999999999 80.02499999999999Q54.874999999999986 78.78399999999999 58.036999999999985 78.78399999999999Q60.14499999999999 78.78399999999999 61.69199999999999 79.226Q63.23899999999999 79.668 64.07199999999999 80.45Q64.90499999999999 81.232 64.90499999999999 82.252Q64.90499999999999 83.0 64.51399999999998 83.595Q64.12299999999999 84.19 63.578999999999986 84.496Q62.728999999999985 83.952 61.43699999999998 83.476Q60.14499999999999 83.0 58.41099999999999 83.0Q56.54099999999998 83.0 55.06199999999998 83.799Q53.582999999999984 84.598 52.76699999999998 86.11099999999999Q51.950999999999986 87.624 51.950999999999986 89.698Q51.950999999999986 91.94200000000001 52.749999999999986 93.438Q53.548999999999985 94.934 54.95999999999999 95.66499999999999Q56.37099999999999 96.396 58.17299999999999 96.396Q59.02299999999999 96.396 59.719999999999985 96.226Q60.41699999999999 96.056 60.79099999999998 95.886V91.908H56.81299999999999Q56.60899999999999 91.568 56.438999999999986 91.041Q56.268999999999984 90.514 56.268999999999984 89.902Q56.268999999999984 88.848 56.761999999999986 88.35499999999999Q57.25499999999999 87.862 58.070999999999984 87.862H63.78299999999999Q64.701 87.862 65.228 88.372Q65.755 88.882 65.755 89.834Z M69.99699999999997 93.642V83.74799999999999Q70.30299999999998 83.646 70.91499999999998 83.54400000000001Q71.52699999999997 83.44200000000001 72.24099999999997 83.44200000000001Q73.70299999999997 83.44200000000001 74.36599999999999 83.935Q75.02899999999998 84.428 75.02899999999998 85.822V93.608Q75.02899999999998 95.172 75.82799999999997 95.852Q76.62699999999998 96.532 78.08899999999997 96.532Q79.00699999999998 96.532 79.61899999999997 96.362Q80.23099999999998 96.192 80.53699999999998 96.022V83.74799999999999Q80.87699999999998 83.646 81.48899999999998 83.54400000000001Q82.10099999999997 83.44200000000001 82.81499999999998 83.44200000000001Q84.27699999999999 83.44200000000001 84.93999999999998 83.935Q85.60299999999998 84.428 85.60299999999998 85.822V96.634Q85.60299999999998 97.45 85.27999999999997 98.02799999999999Q84.95699999999998 98.606 84.24299999999998 99.048Q83.15499999999997 99.728 81.57399999999998 100.119Q79.99299999999998 100.51 78.05499999999998 100.51Q75.64099999999998 100.51 73.82199999999997 99.79599999999999Q72.00299999999997 99.082 70.99999999999997 97.56899999999999Q69.99699999999997 96.056 69.99699999999997 93.642Z M94.16299999999997 93.948Q94.57099999999997 95.24 95.59099999999998 95.886Q96.88299999999998 96.702 98.65099999999998 96.702Q100.07899999999998 96.702 101.33699999999997 96.294Q102.59499999999997 95.886 103.37699999999998 95.444Q103.88699999999997 95.75 104.20999999999998 96.294Q104.53299999999997 96.838 104.53299999999997 97.45Q104.53299999999997 98.47 103.73399999999998 99.15Q102.93499999999997 99.83 101.52399999999997 100.17Q100.11299999999997 100.51 98.31099999999998 100.51Q95.69299999999997 100.51 93.60199999999998 99.524Q91.51099999999997 98.538 90.32099999999997 96.566Q89.13099999999997 94.594 89.13099999999997 91.636Q89.13099999999997 89.46 89.82799999999997 87.862Q90.52499999999998 86.264 91.69799999999998 85.227Q92.87099999999998 84.19 94.34999999999998 83.68Q95.82899999999998 83.17 97.42699999999998 83.17Q99.77299999999997 83.17 101.52399999999997 84.10499999999999Q103.27499999999998 85.03999999999999 104.26099999999997 86.638Q105.24699999999997 88.236 105.24699999999997 90.344Q105.24699999999997 91.398 104.66899999999998 91.94200000000001Q104.09099999999998 92.486 103.07099999999997 92.622ZM93.85699999999997 90.514 100.48699999999998 89.494Q100.41899999999998 88.542 99.67099999999998 87.726Q98.92299999999997 86.91 97.46099999999997 86.91Q95.93099999999997 86.91 94.91099999999997 87.964Q93.99299999999998 88.882 93.85699999999997 90.514Z M113.77299999999998 88.066V99.966Q113.43299999999998 100.068 112.82099999999997 100.15299999999999Q112.20899999999997 100.238 111.49499999999998 100.238Q110.06699999999998 100.238 109.40399999999997 99.72800000000001Q108.74099999999997 99.218 108.74099999999997 97.892V91.024V87.454Q108.74099999999997 86.502 109.19999999999997 85.839Q109.65899999999998 85.176 110.47499999999998 84.666Q111.59699999999998 83.98599999999999 113.17799999999997 83.595Q114.75899999999997 83.204 116.49299999999998 83.204Q119.96099999999998 83.204 119.96099999999998 85.51599999999999Q119.96099999999998 86.06 119.80799999999998 86.536Q119.65499999999997 87.012 119.45099999999998 87.352Q119.11099999999998 87.28399999999999 118.61799999999997 87.233Q118.12499999999997 87.182 117.54699999999998 87.182Q116.52699999999997 87.182 115.50699999999998 87.42Q114.48699999999998 87.658 113.77299999999998 88.066Z M127.90899999999998 88.066V99.966Q127.56899999999997 100.068 126.95699999999997 100.15299999999999Q126.34499999999997 100.238 125.63099999999997 100.238Q124.20299999999997 100.238 123.53999999999996 99.72800000000001Q122.87699999999997 99.218 122.87699999999997 97.892V91.024V87.454Q122.87699999999997 86.502 123.33599999999997 85.839Q123.79499999999997 85.176 124.61099999999998 84.666Q125.73299999999998 83.98599999999999 127.31399999999998 83.595Q128.89499999999998 83.204 130.62899999999996 83.204Q134.09699999999998 83.204 134.09699999999998 85.51599999999999Q134.09699999999998 86.06 133.94399999999996 86.536Q133.79099999999997 87.012 133.58699999999996 87.352Q133.24699999999999 87.28399999999999 132.75399999999996 87.233Q132.26099999999997 87.182 131.68299999999996 87.182Q130.66299999999998 87.182 129.64299999999997 87.42Q128.62299999999996 87.658 127.90899999999998 88.066Z M141.26299999999998 93.948Q141.67099999999996 95.24 142.69099999999997 95.886Q143.98299999999998 96.702 145.75099999999998 96.702Q147.17899999999997 96.702 148.43699999999995 96.294Q149.69499999999996 95.886 150.47699999999998 95.444Q150.98699999999997 95.75 151.30999999999997 96.294Q151.63299999999998 96.838 151.63299999999998 97.45Q151.63299999999998 98.47 150.83399999999997 99.15Q150.03499999999997 99.83 148.62399999999997 100.17Q147.21299999999997 100.51 145.41099999999997 100.51Q142.79299999999998 100.51 140.70199999999997 99.524Q138.61099999999996 98.538 137.42099999999996 96.566Q136.23099999999997 94.594 136.23099999999997 91.636Q136.23099999999997 89.46 136.92799999999997 87.862Q137.62499999999997 86.264 138.79799999999997 85.227Q139.97099999999998 84.19 141.45 83.68Q142.92899999999997 83.17 144.52699999999996 83.17Q146.87299999999996 83.17 148.62399999999997 84.10499999999999Q150.37499999999997 85.03999999999999 151.361 86.638Q152.34699999999998 88.236 152.34699999999998 90.344Q152.34699999999998 91.398 151.76899999999998 91.94200000000001Q151.19099999999997 92.486 150.17099999999996 92.622ZM140.95699999999997 90.514 147.58699999999996 89.494Q147.51899999999998 88.542 146.77099999999996 87.726Q146.02299999999997 86.91 144.56099999999998 86.91Q143.03099999999998 86.91 142.01099999999997 87.964Q141.09299999999996 88.882 140.95699999999997 90.514Z M155.97699999999998 91.024V83.884Q156.28299999999996 83.782 156.91199999999998 83.68Q157.54099999999997 83.578 158.25499999999997 83.578Q159.71699999999998 83.578 160.36299999999997 84.071Q161.00899999999996 84.564 161.00899999999996 85.958V99.966Q160.70299999999997 100.068 160.09099999999998 100.15299999999999Q159.47899999999998 100.238 158.765 100.238Q157.30299999999997 100.238 156.64 99.72800000000001Q155.97699999999998 99.218 155.97699999999998 97.892ZM155.67099999999996 78.988Q155.67099999999996 77.832 156.46999999999997 77.05Q157.26899999999998 76.268 158.49299999999997 76.268Q159.75099999999998 76.268 160.53299999999996 77.05Q161.31499999999997 77.832 161.31499999999997 78.988Q161.31499999999997 80.11 160.53299999999996 80.92599999999999Q159.75099999999998 81.74199999999999 158.49299999999997 81.74199999999999Q157.26899999999998 81.74199999999999 156.46999999999997 80.92599999999999Q155.67099999999996 80.11 155.67099999999996 78.988Z M170.52099999999996 88.066V99.966Q170.18099999999995 100.068 169.56899999999996 100.15299999999999Q168.95699999999997 100.238 168.24299999999997 100.238Q166.81499999999997 100.238 166.152 99.72800000000001Q165.48899999999998 99.218 165.48899999999998 97.892V91.024V87.454Q165.48899999999998 86.502 165.94799999999998 85.839Q166.40699999999995 85.176 167.22299999999996 84.666Q168.34499999999997 83.98599999999999 169.926 83.595Q171.50699999999998 83.204 173.24099999999996 83.204Q176.70899999999997 83.204 176.70899999999997 85.51599999999999Q176.70899999999997 86.06 176.55599999999998 86.536Q176.40299999999996 87.012 176.19899999999996 87.352Q175.85899999999998 87.28399999999999 175.36599999999999 87.233Q174.87299999999996 87.182 174.29499999999996 87.182Q173.27499999999998 87.182 172.25499999999997 87.42Q171.23499999999996 87.658 170.52099999999996 88.066Z M196.11499999999995 91.84Q196.11499999999995 94.492 195.04399999999995 96.447Q193.97299999999996 98.402 192.03499999999997 99.456Q190.09699999999995 100.51 187.47899999999996 100.51Q184.89499999999995 100.51 182.93999999999994 99.47300000000001Q180.98499999999996 98.436 179.91399999999996 96.481Q178.84299999999996 94.526 178.84299999999996 91.84Q178.84299999999996 89.154 179.93099999999998 87.233Q181.01899999999998 85.312 182.974 84.241Q184.92899999999997 83.17 187.47899999999996 83.17Q190.06299999999996 83.17 192.00099999999998 84.241Q193.93899999999996 85.312 195.02699999999996 87.267Q196.11499999999995 89.222 196.11499999999995 91.84ZM187.47899999999996 87.148Q185.88099999999997 87.148 184.94599999999997 88.372Q184.01099999999997 89.596 184.01099999999997 91.84Q184.01099999999997 94.118 184.92899999999997 95.32499999999999Q185.84699999999995 96.532 187.47899999999996 96.532Q189.11099999999996 96.532 190.02899999999997 95.30799999999999Q190.94699999999997 94.084 190.94699999999997 91.84Q190.94699999999997 89.63 190.02899999999997 88.389Q189.11099999999996 87.148 187.47899999999996 87.148Z M212.90299999999996 95.24Q212.90299999999996 97.722 211.03299999999996 99.133Q209.16299999999995 100.544 205.59299999999996 100.544Q202.80499999999995 100.544 201.00299999999996 99.72800000000001Q199.20099999999996 98.912 199.20099999999996 97.314Q199.20099999999996 96.6 199.50699999999995 96.073Q199.81299999999996 95.54599999999999 200.28899999999996 95.24Q201.24099999999996 95.784 202.51599999999996 96.243Q203.79099999999997 96.702 205.42299999999994 96.702Q207.90499999999994 96.702 207.90499999999994 95.274Q207.90499999999994 94.662 207.46299999999997 94.305Q207.02099999999996 93.948 206.00099999999995 93.778L204.57299999999995 93.438Q201.85299999999995 92.86 200.50999999999993 91.65299999999999Q199.16699999999994 90.446 199.16699999999994 88.338Q199.16699999999994 85.958 201.08799999999997 84.547Q203.00899999999996 83.136 206.27299999999997 83.136Q207.90499999999994 83.136 209.24799999999993 83.459Q210.59099999999995 83.782 211.37299999999993 84.445Q212.15499999999994 85.108 212.15499999999994 86.094Q212.15499999999994 86.774 211.88299999999995 87.28399999999999Q211.61099999999996 87.794 211.16899999999995 88.134Q210.79499999999996 87.896 210.02999999999997 87.624Q209.26499999999996 87.352 208.36399999999998 87.182Q207.46299999999997 87.012 206.68099999999995 87.012Q205.45699999999997 87.012 204.77699999999996 87.33500000000001Q204.09699999999995 87.658 204.09699999999995 88.338Q204.09699999999995 88.78 204.48799999999994 89.10300000000001Q204.87899999999996 89.426 205.86499999999995 89.63L207.22499999999997 89.97Q210.25099999999995 90.65 211.57699999999994 91.92500000000001Q212.90299999999996 93.2 212.90299999999996 95.24Z  M234.20499999999993 83.646V77.866Q234.51099999999994 77.764 235.12299999999993 77.662Q235.73499999999993 77.56 236.44899999999993 77.56Q237.94499999999994 77.56 238.59099999999995 78.07Q239.23699999999994 78.58 239.23699999999994 79.94V96.6Q239.23699999999994 97.416 238.89699999999993 97.977Q238.55699999999993 98.538 237.80899999999994 98.98Q236.89099999999993 99.592 235.41199999999992 100.051Q233.93299999999994 100.51 231.99499999999995 100.51Q229.17299999999994 100.51 227.11599999999993 99.55799999999999Q225.05899999999994 98.606 223.95399999999995 96.685Q222.84899999999993 94.764 222.84899999999993 91.908Q222.84899999999993 88.916 223.98799999999994 86.995Q225.12699999999992 85.074 227.06499999999994 84.122Q229.00299999999993 83.17 231.34899999999993 83.17Q232.57299999999992 83.17 233.52499999999995 83.44200000000001Q233.89899999999994 83.544 234.20499999999993 83.646ZM234.20499999999993 95.954V87.692Q234.03499999999994 87.59 233.83099999999993 87.488Q233.04899999999992 87.148 232.02899999999994 87.148Q230.83899999999994 87.148 229.92099999999994 87.658Q229.00299999999993 88.168 228.49299999999994 89.22200000000001Q227.98299999999995 90.276 227.98299999999995 91.908Q227.98299999999995 94.288 229.05399999999995 95.41Q230.12499999999994 96.532 231.96099999999993 96.532Q232.70899999999995 96.532 233.28699999999992 96.345Q233.86499999999992 96.158 234.20499999999993 95.954Z M247.89899999999994 93.948Q248.30699999999993 95.24 249.32699999999994 95.886Q250.61899999999994 96.702 252.38699999999994 96.702Q253.81499999999994 96.702 255.07299999999995 96.294Q256.33099999999996 95.886 257.11299999999994 95.444Q257.62299999999993 95.75 257.9459999999999 96.294Q258.26899999999995 96.838 258.26899999999995 97.45Q258.26899999999995 98.47 257.4699999999999 99.15Q256.67099999999994 99.83 255.25999999999993 100.17Q253.84899999999993 100.51 252.04699999999994 100.51Q249.42899999999995 100.51 247.33799999999994 99.524Q245.24699999999993 98.538 244.05699999999993 96.566Q242.86699999999993 94.594 242.86699999999993 91.636Q242.86699999999993 89.46 243.56399999999994 87.862Q244.26099999999994 86.264 245.43399999999994 85.227Q246.60699999999994 84.19 248.08599999999996 83.68Q249.56499999999994 83.17 251.16299999999993 83.17Q253.50899999999993 83.17 255.25999999999993 84.10499999999999Q257.0109999999999 85.03999999999999 257.99699999999996 86.638Q258.98299999999995 88.236 258.98299999999995 90.344Q258.98299999999995 91.398 258.405 91.94200000000001Q257.82699999999994 92.486 256.80699999999996 92.622ZM247.59299999999993 90.514 254.22299999999993 89.494Q254.15499999999994 88.542 253.40699999999993 87.726Q252.65899999999993 86.91 251.19699999999995 86.91Q249.66699999999994 86.91 248.64699999999993 87.964Q247.72899999999993 88.882 247.59299999999993 90.514Z  M274.5729999999999 79.396H285.07899999999995Q285.2829999999999 79.702 285.4529999999999 80.246Q285.62299999999993 80.78999999999999 285.62299999999993 81.402Q285.62299999999993 82.49 285.12999999999994 83.017Q284.63699999999994 83.544 283.7869999999999 83.544H279.5369999999999V99.966Q279.19699999999995 100.068 278.51699999999994 100.15299999999999Q277.83699999999993 100.238 277.12299999999993 100.238Q275.5929999999999 100.238 274.96399999999994 99.694Q274.3349999999999 99.15 274.3349999999999 97.79V83.544H268.9289999999999Q268.6909999999999 83.238 268.5379999999999 82.694Q268.38499999999993 82.15 268.38499999999993 81.538Q268.38499999999993 80.416 268.87799999999993 79.906Q269.3709999999999 79.396 270.18699999999995 79.396Z M292.9589999999999 93.948Q293.3669999999999 95.24 294.3869999999999 95.886Q295.6789999999999 96.702 297.4469999999999 96.702Q298.8749999999999 96.702 300.1329999999999 96.294Q301.3909999999999 95.886 302.1729999999999 95.444Q302.68299999999994 95.75 303.0059999999999 96.294Q303.3289999999999 96.838 303.3289999999999 97.45Q303.3289999999999 98.47 302.5299999999999 99.15Q301.73099999999994 99.83 300.31999999999994 100.17Q298.90899999999993 100.51 297.1069999999999 100.51Q294.4889999999999 100.51 292.3979999999999 99.524Q290.3069999999999 98.538 289.1169999999999 96.566Q287.9269999999999 94.594 287.9269999999999 91.636Q287.9269999999999 89.46 288.6239999999999 87.862Q289.3209999999999 86.264 290.4939999999999 85.227Q291.6669999999999 84.19 293.1459999999999 83.68Q294.6249999999999 83.17 296.2229999999999 83.17Q298.5689999999999 83.17 300.31999999999994 84.10499999999999Q302.0709999999999 85.03999999999999 303.0569999999999 86.638Q304.0429999999999 88.236 304.0429999999999 90.344Q304.0429999999999 91.398 303.4649999999999 91.94200000000001Q302.8869999999999 92.486 301.8669999999999 92.622ZM292.6529999999999 90.514 299.2829999999999 89.494Q299.2149999999999 88.542 298.4669999999999 87.726Q297.71899999999994 86.91 296.2569999999999 86.91Q294.7269999999999 86.91 293.70699999999994 87.964Q292.78899999999993 88.882 292.6529999999999 90.514Z M312.5689999999999 88.066V99.966Q312.22899999999987 100.068 311.61699999999985 100.15299999999999Q311.0049999999999 100.238 310.2909999999999 100.238Q308.8629999999999 100.238 308.1999999999999 99.72800000000001Q307.53699999999986 99.218 307.53699999999986 97.892V91.024V87.454Q307.53699999999986 86.502 307.99599999999987 85.839Q308.45499999999987 85.176 309.2709999999999 84.666Q310.39299999999986 83.98599999999999 311.9739999999999 83.595Q313.5549999999999 83.204 315.2889999999999 83.204Q318.7569999999999 83.204 318.7569999999999 85.51599999999999Q318.7569999999999 86.06 318.6039999999999 86.536Q318.4509999999999 87.012 318.2469999999999 87.352Q317.90699999999987 87.28399999999999 317.4139999999999 87.233Q316.9209999999999 87.182 316.3429999999999 87.182Q315.32299999999987 87.182 314.3029999999999 87.42Q313.2829999999999 87.658 312.5689999999999 88.066Z M330.4789999999999 87.182Q328.6429999999999 87.182 327.33399999999995 88.38900000000001Q326.0249999999999 89.596 326.0249999999999 91.908Q326.0249999999999 94.186 327.2829999999999 95.34200000000001Q328.5409999999999 96.498 330.44499999999994 96.498Q331.5669999999999 96.498 332.39999999999986 96.209Q333.2329999999999 95.92 333.8449999999999 95.58Q334.4229999999999 95.988 334.7289999999999 96.481Q335.0349999999999 96.974 335.0349999999999 97.688Q335.0349999999999 98.946 333.6749999999999 99.728Q332.8929999999999 100.136 331.8049999999999 100.34Q331.9069999999999 100.476 331.9749999999999 100.612Q332.4509999999999 101.666 332.4509999999999 102.856Q332.4509999999999 104.59 331.3799999999999 105.678Q330.3089999999999 106.766 328.4389999999999 106.766Q327.14699999999993 106.766 326.38199999999995 106.154Q325.6169999999999 105.542 325.6169999999999 104.42Q325.6169999999999 103.876 325.75299999999993 103.468H326.1269999999999Q327.2489999999999 103.468 327.7249999999999 102.941Q328.2009999999999 102.414 328.2009999999999 101.632Q328.2009999999999 101.258 328.0309999999999 100.748Q327.9629999999999 100.544 327.86099999999993 100.34Q326.3989999999999 100.102 325.1749999999999 99.524Q323.13499999999993 98.572 322.0129999999999 96.634Q320.8909999999999 94.696 320.8909999999999 91.908Q320.8909999999999 88.95 322.1149999999999 87.029Q323.3389999999999 85.108 325.3619999999999 84.13900000000001Q327.38499999999993 83.17 329.76499999999993 83.17Q332.11099999999993 83.17 333.45399999999995 84.02000000000001Q334.7969999999999 84.87 334.7969999999999 86.128Q334.7969999999999 86.74 334.5079999999999 87.233Q334.21899999999994 87.726 333.8449999999999 88.1Q333.1989999999999 87.76 332.3659999999999 87.471Q331.5329999999999 87.182 330.4789999999999 87.182Z M345.2949999999999 96.77Q346.0769999999999 96.77 346.84199999999987 96.61699999999999Q347.6069999999999 96.464 347.9469999999999 96.26V92.996L345.0909999999999 93.268Q343.9349999999999 93.336 343.2549999999999 93.744Q342.5749999999999 94.152 342.5749999999999 94.968Q342.5749999999999 95.784 343.2209999999999 96.277Q343.8669999999999 96.77 345.2949999999999 96.77ZM345.0909999999999 83.17Q348.6269999999999 83.17 350.7349999999999 84.649Q352.8429999999999 86.128 352.8429999999999 89.222V96.94Q352.8429999999999 97.79 352.4009999999999 98.31700000000001Q351.9589999999999 98.844 351.2789999999999 99.218Q350.2589999999999 99.83 348.74599999999987 100.187Q347.2329999999999 100.544 345.2949999999999 100.544Q341.8269999999999 100.544 339.76999999999987 99.184Q337.7129999999999 97.824 337.7129999999999 95.138Q337.7129999999999 92.826 339.1409999999999 91.585Q340.5689999999999 90.344 343.3909999999999 90.072L347.9129999999999 89.596V89.188Q347.9129999999999 88.032 347.0119999999999 87.52199999999999Q346.1109999999999 87.012 344.4449999999999 87.012Q343.1529999999999 87.012 341.9119999999999 87.318Q340.6709999999999 87.624 339.6849999999999 88.032Q339.2769999999999 87.76 338.9879999999999 87.19900000000001Q338.6989999999999 86.638 338.6989999999999 86.026Q338.6989999999999 84.598 340.26299999999986 83.952Q341.2489999999999 83.544 342.5579999999999 83.357Q343.8669999999999 83.17 345.0909999999999 83.17Z" fill="#F2BE1B"/>
-  <g transform="translate(100 138) rotate(-44.5)">
-      <path d="M-8 -16 Q0 -26 8 -16 L9 0 L-9 0 Z" fill="#F2BE1B"/>
-      <rect x="-9" y="0" width="18" height="40" rx="5" fill="#F2BE1B"/>
-      <path d="M-27 40 L27 40 L23 54 L-23 54 Z" fill="#F2BE1B"/>
-      <path d="M-12 54 L12 54 L12 252 L0 286 L-12 252 Z" fill="#F2BE1B"/>
-      <path d="M0 62 L0 258" stroke="#0E0F10" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M-27 40 L27 40" stroke="#0E0F10" stroke-width="2.5"/>
-    </g>
-  <g transform="translate(300 138) rotate(44.5)">
-      <path d="M-8 -16 Q0 -26 8 -16 L9 0 L-9 0 Z" fill="#F2BE1B"/>
-      <rect x="-9" y="0" width="18" height="40" rx="5" fill="#F2BE1B"/>
-      <path d="M-27 40 L27 40 L23 54 L-23 54 Z" fill="#F2BE1B"/>
-      <path d="M-12 54 L12 54 L12 252 L0 286 L-12 252 Z" fill="#F2BE1B"/>
-      <path d="M0 62 L0 258" stroke="#0E0F10" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M-27 40 L27 40" stroke="#0E0F10" stroke-width="2.5"/>
-    </g>
-  <path d="M195 168 C180 150 178 126 186 110 C190 106 198 103 208 101 C203 115 205 128 215 144 C219 154 218 162 214 168 Z" fill="#F2BE1B"/>
-  <path d="M196 118 L203 146 M190 134 L197 160 M204 108 L209 130" stroke="#0E0F10" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M200 162 C240 162 266 194 266 240 L266 292 C266 312 258 330 246 346 L228 374 L224 292 L176 292 L172 374 L154 346 C142 330 134 312 134 292 L134 240 C134 194 160 162 200 162 Z" fill="#F2BE1B"/>
-  <path d="M150 226 Q200 206 250 226" fill="none" stroke="#0E0F10" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M148 236 Q172 224 194 229 L194 266 Q170 262 150 278 Z" fill="#0E0F10"/>
-  <path d="M252 236 Q228 224 206 229 L206 266 Q230 262 250 278 Z" fill="#0E0F10"/>
-  <path d="M194 262 L206 262 L206 298 L200 312 L194 298 Z" fill="#F2BE1B"/>
-  <path d="M170 186 L180 202 M230 186 L220 202 M146 300 L160 318 M254 300 L240 318" stroke="#0E0F10" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M136.477 377.136V371.884L133.721 372.872Q133.33100000000002 372.638 132.98000000000002 372.222Q132.62900000000002 371.806 132.62900000000002 371.078Q132.62900000000002 369.7 134.293 369.154L137.38700000000003 368.01H138.245Q139.20700000000002 368.01 139.77900000000002 368.582Q140.35100000000003 369.154 140.35100000000003 370.116V383.974Q140.091 384.052 139.62300000000002 384.13Q139.15500000000003 384.208 138.609 384.208Q137.51700000000002 384.208 136.997 383.818Q136.477 383.428 136.477 382.388Z M155.90300000000002 369.96Q155.90300000000002 370.428 155.68200000000002 370.88300000000004Q155.461 371.338 155.12300000000002 371.572Q154.473 371.26 153.719 371.078Q152.965 370.896 152.263 370.896Q150.59900000000002 370.896 149.62400000000002 371.871Q148.649 372.846 148.389 374.744Q148.90900000000002 374.354 149.83200000000002 373.99Q150.75500000000002 373.626 151.82100000000003 373.626Q154.187 373.626 155.61700000000002 374.991Q157.04700000000003 376.356 157.04700000000003 378.904Q157.04700000000003 380.412 156.34500000000003 381.65999999999997Q155.64300000000003 382.908 154.317 383.649Q152.991 384.39 151.01500000000001 384.39Q149.06500000000003 384.39 147.60900000000004 383.506Q146.15300000000002 382.622 145.36 380.867Q144.567 379.112 144.567 376.538Q144.567 374.302 145.113 372.651Q145.65900000000002 371.0 146.64700000000002 369.93399999999997Q147.63500000000002 368.868 148.94800000000004 368.34799999999996Q150.26100000000002 367.828 151.82100000000003 367.828Q153.06900000000002 367.828 153.99200000000002 368.062Q154.91500000000002 368.296 155.40900000000002 368.764Q155.90300000000002 369.232 155.90300000000002 369.96ZM151.04100000000003 381.322Q152.055 381.322 152.614 380.659Q153.173 379.996 153.173 378.904Q153.173 377.812 152.58800000000002 377.214Q152.00300000000001 376.616 151.01500000000001 376.616Q150.287 376.616 149.611 376.91499999999996Q148.935 377.214 148.54500000000002 377.708L148.57100000000003 378.15Q148.57100000000003 379.736 149.26000000000002 380.529Q149.949 381.322 151.04100000000003 381.322Z M167.16500000000002 369.674 162.53700000000003 386.756Q162.199 386.808 161.913 386.821Q161.627 386.834 161.36700000000002 386.834Q160.431 386.834 159.911 386.418Q159.39100000000002 386.002 159.39100000000002 385.092Q159.39100000000002 384.494 159.57300000000004 383.857Q159.75500000000002 383.22 159.88500000000002 382.752L164.51300000000003 365.67Q164.85100000000003 365.618 165.163 365.605Q165.47500000000002 365.592 165.70900000000003 365.592Q166.59300000000002 365.592 167.12600000000003 365.98199999999997Q167.65900000000002 366.372 167.65900000000002 367.256Q167.65900000000002 367.88 167.49 368.478Q167.32100000000003 369.076 167.16500000000002 369.674Z M179.75300000000001 376.096Q179.75300000000001 374.38 179.389 373.22299999999996Q179.025 372.066 178.375 371.494Q177.725 370.922 176.841 370.922Q175.983 370.922 175.333 371.507Q174.683 372.092 174.332 373.236Q173.981 374.38 173.981 376.096Q173.981 378.696 174.735 379.996Q175.489 381.296 176.841 381.296Q178.245 381.296 178.99900000000002 379.996Q179.75300000000001 378.696 179.75300000000001 376.096ZM176.86700000000002 384.39Q174.865 384.39 173.344 383.467Q171.823 382.544 170.965 380.698Q170.107 378.852 170.107 376.096Q170.107 373.34 170.99099999999999 371.50699999999995Q171.875 369.674 173.39600000000002 368.751Q174.917 367.828 176.86700000000002 367.828Q178.791 367.828 180.325 368.751Q181.859 369.674 182.75600000000003 371.52Q183.65300000000002 373.366 183.65300000000002 376.096Q183.65300000000002 378.852 182.782 380.698Q181.911 382.544 180.377 383.467Q178.84300000000002 384.39 176.86700000000002 384.39Z M191.95100000000002 368.192H197.59300000000002Q197.74900000000002 368.426 197.87900000000002 368.81600000000003Q198.00900000000001 369.206 198.00900000000001 369.7Q198.00900000000001 370.532 197.645 370.922Q197.281 371.312 196.63100000000003 371.312H191.223L190.98900000000003 374.302Q191.483 374.146 192.055 374.016Q192.627 373.886 193.43300000000002 373.886Q195.20100000000002 373.886 196.37100000000004 374.549Q197.54100000000003 375.212 198.15200000000002 376.369Q198.763 377.526 198.763 379.008Q198.763 380.464 198.08700000000002 381.68600000000004Q197.41100000000003 382.908 196.007 383.649Q194.603 384.39 192.419 384.39Q190.859 384.39 189.67600000000002 384.065Q188.49300000000002 383.74 187.83000000000004 383.142Q187.16700000000003 382.544 187.16700000000003 381.712Q187.16700000000003 381.062 187.55700000000002 380.594Q187.94700000000003 380.126 188.389 379.918Q189.091 380.438 189.97500000000002 380.88Q190.859 381.322 192.18500000000003 381.322Q193.537 381.322 194.20000000000002 380.659Q194.86300000000003 379.996 194.86300000000003 379.034Q194.86300000000003 378.098 194.23900000000003 377.5Q193.615 376.902 192.39300000000003 376.902Q191.639 376.902 191.09300000000002 377.097Q190.54700000000003 377.292 189.949 377.578Q188.805 377.526 188.142 376.954Q187.479 376.382 187.479 375.238Q187.479 375.056 187.479 374.874Q187.479 374.692 187.50500000000002 374.38L187.84300000000002 370.324Q187.92100000000002 369.336 188.467 368.764Q189.013 368.192 190.001 368.192Z M208.72500000000002 369.674 204.09700000000004 386.756Q203.75900000000001 386.808 203.473 386.821Q203.187 386.834 202.92700000000002 386.834Q201.991 386.834 201.471 386.418Q200.95100000000002 386.002 200.95100000000002 385.092Q200.95100000000002 384.494 201.13300000000004 383.857Q201.31500000000003 383.22 201.44500000000002 382.752L206.07300000000004 365.67Q206.41100000000003 365.618 206.723 365.605Q207.03500000000003 365.592 207.26900000000003 365.592Q208.15300000000002 365.592 208.68600000000004 365.98199999999997Q209.21900000000002 366.372 209.21900000000002 367.256Q209.21900000000002 367.88 209.05 368.478Q208.88100000000003 369.076 208.72500000000002 369.674Z M214.761 377.136V371.884L212.005 372.872Q211.615 372.638 211.264 372.222Q210.913 371.806 210.913 371.078Q210.913 369.7 212.577 369.154L215.67100000000002 368.01H216.529Q217.491 368.01 218.06300000000002 368.582Q218.63500000000002 369.154 218.63500000000002 370.116V383.974Q218.375 384.052 217.907 384.13Q217.43900000000002 384.208 216.893 384.208Q215.80100000000002 384.208 215.281 383.818Q214.761 383.428 214.761 382.388Z M223.683 382.258Q223.683 381.764 223.917 381.30899999999997Q224.151 380.854 224.463 380.62Q225.113 380.932 225.893 381.127Q226.673 381.322 227.42700000000002 381.322Q228.62300000000002 381.322 229.507 380.88Q230.39100000000002 380.438 230.89800000000002 379.554Q231.405 378.67 231.37900000000002 377.422Q231.067 377.682 230.573 377.929Q230.079 378.176 229.481 378.332Q228.883 378.488 228.12900000000002 378.488Q226.595 378.488 225.38600000000002 377.916Q224.17700000000002 377.344 223.47500000000002 376.2Q222.773 375.056 222.773 373.34Q222.773 371.78 223.47500000000002 370.54499999999996Q224.17700000000002 369.31 225.529 368.56899999999996Q226.881 367.828 228.779 367.828Q230.781 367.828 232.224 368.725Q233.667 369.622 234.46 371.377Q235.25300000000001 373.132 235.25300000000001 375.68Q235.25300000000001 378.644 234.33 380.568Q233.407 382.492 231.769 383.44100000000003Q230.131 384.39 227.973 384.39Q226.049 384.39 224.86599999999999 383.844Q223.683 383.298 223.683 382.258ZM228.987 375.524Q229.663 375.524 230.3 375.212Q230.937 374.9 231.275 374.432V374.25Q231.275 372.638 230.638 371.767Q230.001 370.896 228.75300000000001 370.896Q227.76500000000001 370.896 227.18 371.533Q226.595 372.17 226.595 373.236Q226.595 374.354 227.284 374.93899999999996Q227.973 375.524 228.987 375.524Z M239.365 382.258Q239.365 381.764 239.599 381.30899999999997Q239.833 380.854 240.14499999999998 380.62Q240.795 380.932 241.575 381.127Q242.355 381.322 243.10899999999998 381.322Q244.305 381.322 245.18900000000002 380.88Q246.073 380.438 246.57999999999998 379.554Q247.087 378.67 247.061 377.422Q246.749 377.682 246.255 377.929Q245.761 378.176 245.163 378.332Q244.565 378.488 243.811 378.488Q242.277 378.488 241.06799999999998 377.916Q239.859 377.344 239.15699999999998 376.2Q238.45499999999998 375.056 238.45499999999998 373.34Q238.45499999999998 371.78 239.15699999999998 370.54499999999996Q239.859 369.31 241.211 368.56899999999996Q242.563 367.828 244.46099999999998 367.828Q246.463 367.828 247.906 368.725Q249.349 369.622 250.142 371.377Q250.935 373.132 250.935 375.68Q250.935 378.644 250.012 380.568Q249.089 382.492 247.451 383.44100000000003Q245.813 384.39 243.655 384.39Q241.731 384.39 240.548 383.844Q239.365 383.298 239.365 382.258ZM244.66899999999998 375.524Q245.345 375.524 245.982 375.212Q246.619 374.9 246.957 374.432V374.25Q246.957 372.638 246.32 371.767Q245.683 370.896 244.435 370.896Q243.447 370.896 242.862 371.533Q242.277 372.17 242.277 373.236Q242.277 374.354 242.966 374.93899999999996Q243.655 375.524 244.66899999999998 375.524Z M255.04699999999997 382.258Q255.04699999999997 381.764 255.28099999999998 381.30899999999997Q255.515 380.854 255.82699999999997 380.62Q256.477 380.932 257.25699999999995 381.127Q258.037 381.322 258.791 381.322Q259.98699999999997 381.322 260.871 380.88Q261.755 380.438 262.262 379.554Q262.769 378.67 262.743 377.422Q262.431 377.682 261.937 377.929Q261.443 378.176 260.84499999999997 378.332Q260.24699999999996 378.488 259.493 378.488Q257.959 378.488 256.75 377.916Q255.541 377.344 254.839 376.2Q254.13699999999997 375.056 254.13699999999997 373.34Q254.13699999999997 371.78 254.839 370.54499999999996Q255.541 369.31 256.89300000000003 368.56899999999996Q258.245 367.828 260.143 367.828Q262.145 367.828 263.58799999999997 368.725Q265.031 369.622 265.82399999999996 371.377Q266.61699999999996 373.132 266.61699999999996 375.68Q266.61699999999996 378.644 265.69399999999996 380.568Q264.77099999999996 382.492 263.133 383.44100000000003Q261.495 384.39 259.337 384.39Q257.413 384.39 256.23 383.844Q255.04699999999997 383.298 255.04699999999997 382.258ZM260.351 375.524Q261.027 375.524 261.664 375.212Q262.301 374.9 262.639 374.432V374.25Q262.639 372.638 262.002 371.767Q261.365 370.896 260.11699999999996 370.896Q259.12899999999996 370.896 258.544 371.533Q257.959 372.17 257.959 373.236Q257.959 374.354 258.648 374.93899999999996Q259.337 375.524 260.351 375.524Z" fill="#F2BE1B"/>
-</svg></span>
-      <div>
-        <div class="eyebrow">Guerreiros de Terça · desde 1999</div>
-        <h1 class="anton">Caixa da Gdeterca</h1>
-        <div class="sub">Mensalidades, avulsos e custos da pelada</div>
-      </div>
+<div class="wrap">
+  <header>
+    <img src="escudo.jpg" alt="Escudo dos Guerreiros de Terça, fundado em 16/05/1999" width="360" height="371">
+    <div>
+      <h1>Caixa da <span>Gdeterca</span></h1>
+      <p id="upd">Carregando…</p>
     </div>
-    <div class="hdr-right">
-    <button type="button" class="theme-btn" id="theme-btn" aria-label="Trocar entre modo claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="theme-lbl">Modo neon</span></button>
-    <div class="vs">
-      <div class="side">
-        <svg width="64" height="64" viewBox="0 0 100 100" role="img" aria-label="Camisa do River Plate"><defs><clipPath id="hR"><path d="M30 10 L42 6 Q50 13 58 6 L70 10 L91 25 L81 41 L72 35 L72 93 L28 93 L28 35 L19 41 L9 25 Z"/></clipPath></defs><path d="M30 10 L42 6 Q50 13 58 6 L70 10 L91 25 L81 41 L72 35 L72 93 L28 93 L28 35 L19 41 L9 25 Z" fill="#fff"/><g clip-path="url(#hR)"><path d="M10 30 L34 6 L96 76 L72 100 Z" fill="#C8102E"/></g></svg>
-        River
-      </div>
-      <span class="x">x</span>
-      <div class="side">
-        <svg width="64" height="64" viewBox="0 0 100 100" role="img" aria-label="Camisa do Boca Juniors"><defs><clipPath id="hB"><path d="M30 10 L42 6 Q50 13 58 6 L70 10 L91 25 L81 41 L72 35 L72 93 L28 93 L28 35 L19 41 L9 25 Z"/></clipPath></defs><path d="M30 10 L42 6 Q50 13 58 6 L70 10 L91 25 L81 41 L72 35 L72 93 L28 93 L28 35 L19 41 L9 25 Z" fill="#0B2D6B" stroke="#fff" stroke-width="1.5"/><g clip-path="url(#hB)"><rect x="0" y="40" width="100" height="20" fill="#F2BE1B"/></g></svg>
-        Boca
-      </div>
-    </div>
-    </div>
-  </div>
-</header>
-<script>
-/* tema: segue o celular, ou a escolha salva neste aparelho */
-(function(){
-  var root = document.documentElement, mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null, pref = null;
-  try { pref = localStorage.getItem("gterca-tema"); } catch(e) {}
-  function aplicar(){
-    var t = pref || (mq && mq.matches ? "dark" : "light");
-    root.setAttribute("data-theme", t);
-    var l = document.getElementById("theme-lbl"); if (l) l.textContent = t === "dark" ? "Modo claro" : "Modo neon";
-  }
-  aplicar();
-  if (mq && mq.addEventListener) mq.addEventListener("change", function(){ if (!pref) aplicar(); });
-  var b = document.getElementById("theme-btn");
-  if (b) b.addEventListener("click", function(){
-    pref = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    try { localStorage.setItem("gterca-tema", pref); } catch(e) {}
-    aplicar();
-  });
-})();
-</script>
-
-<main>
-  <nav class="months" id="months" aria-label="Meses"></nav>
-  <section class="due" id="due" aria-label="Vencimento"></section>
-  <section class="kpis" id="kpis" aria-label="Resumo do mês"></section>
-  <section class="debts" id="debts" aria-label="Em aberto de meses anteriores" hidden></section>
-
-  <section class="admin" id="admin" aria-label="Lançamentos" hidden>
-    <form class="admin-row" id="member-form">
-      <div class="field"><label for="m-tipo">Tipo</label>
-        <select id="m-tipo"><option value="mensal">Mensal</option><option value="avulso">Avulso</option><option value="uniforme">Uniforme (parcela)</option></select></div>
-      <div class="field grow"><label for="m-nome">Nome</label><input type="text" id="m-nome" maxlength="60" placeholder="Nome do jogador" required></div>
-      <div class="field small"><label for="m-valor">Valor (R$)</label><input type="number" id="m-valor" min="0" step="1" value="55"></div>
-      <button type="submit" class="btn primary">Adicionar</button>
-    </form>
-    <div class="admin-row">
-      <button type="button" class="btn" id="copy-prev-btn">Copiar mensalistas do mês anterior</button>
-      <button type="button" class="btn gold" id="escalar-btn">Escalar times do mês</button>
-    </div>
-    <div class="escalar" id="escalar" hidden></div>
-  </section>
-
-  <section class="grid2" id="teams" aria-label="Mensalistas"></section>
-
-  <section class="card card-pad" id="uniformes" aria-label="Uniformes" hidden></section>
-
-  <div class="grid2">
-    <section class="card card-pad" aria-label="Avulsos">
-      <div class="card-head"><h2 class="anton">Avulsos</h2><span class="muted" style="font-size:13px" id="av-sub">R$ 20 por jogo</span></div>
-      <div id="avulsos"></div>
-    </section>
-    <section class="card card-pad" aria-label="Custos fixos">
-      <div class="card-head"><h2 class="anton">Custos fixos</h2></div>
-      <div id="costs"></div>
-    </section>
-  </div>
-
-  <details class="card card-pad fold" aria-label="Regras">
-    <summary><h2 class="anton">Regras dos Guerreiros</h2><span class="sum">Pagamento até o dia 10 · Mensalista R$ 55 · Avulso R$ 20</span><span class="tog">Ver regras</span></summary>
-    <div class="rules-body">
-    <div class="rule"><span class="ic" style="background:#14161A;color:#F2BE1B">10</span><div><strong>Mensalidade até o dia 10</strong><span>Depois disso, multa de 20% e só joga após o pagamento.</span></div></div>
-    <div class="rule"><span class="ic" style="background:#B3261E;color:#fff">2+</span><div><strong>Mais de 1 mensalidade em atraso</strong><span>O mensalista é cortado e não joga nem como avulso até pagar todo o débito.</span></div></div>
-    <div class="prices">
-      <div class="price"><span class="label">Mensalista</span><b>R$ 55</b><span>com multa, R$ 66</span></div>
-      <div class="price"><span class="label">Avulso</span><b>R$ 20</b><span>por jogo · sem multa</span></div>
-    </div>
-    </div>
-  </details>
-
-  <details class="card card-pad fold" aria-label="Histórico">
-    <summary><h2 class="anton">Meses anteriores</h2><span class="sum">quanto sobrou em cada mês</span><span class="tog">Ver meses</span></summary>
-    <div class="hist" id="hist"></div>
-  </details>
-
-  <p class="storage-note" id="storage-note" hidden>Armazenamento indisponível agora. As alterações não serão salvas nesta visita.</p>
-  <p class="note"><span id="atualizado">Atualizado por Anderson</span> · somente leitura</p>
-</main>
-
-<div class="ov" id="pix-ov" hidden role="dialog" aria-modal="true" aria-labelledby="pix-title">
-  <div class="sheet" id="pix-sheet"></div>
+  </header>
+  <main id="app" style="display:flex;flex-direction:column;gap:12px"></main>
+  <p class="foot">Guerreiros de Terça · Futebol &amp; Resenha · desde 1999</p>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<script>
-/* Versão pública: lê data.json, sem edição. */
-(function(){
-  var dados = fetch("data.json", {cache:"no-store"}).then(function(r){ return r.json(); });
-  function snapDoc(D, path){ var p = path.split("/"), v = (D[p[0]] || {})[p[1]]; return {exists:!!v, data:function(){ return v; }}; }
-  function snapCol(D, c){ var o = D[c] || {}; return {docs:Object.keys(o).map(function(id){ return {id:id, data:function(){ return o[id]; }}; })}; }
-  var db = {
-    doc:function(path){ return {
-      onSnapshot:function(cb){ dados.then(function(D){ cb(snapDoc(D, path)); }); return function(){}; },
-      set:function(){ return Promise.resolve(); }, delete:function(){ return Promise.resolve(); } }; },
-    collection:function(c){ return { onSnapshot:function(cb){ dados.then(function(D){ cb(snapCol(D, c)); }); return function(){}; } }; }
-  };
-  dados.then(function(D){ var n = document.getElementById("atualizado"); if (n && D.atualizadoEm) n.textContent = "Atualizado em " + D.atualizadoEm; });
-  window.claude = { use:function(n){ if (n === "db") return Promise.resolve(db); if (n === "user") return Promise.resolve({ canEdit:function(){ return Promise.resolve(false); }, isOwner:function(){ return Promise.resolve(false); } }); return Promise.resolve(null); } };
-})();
-</script>
 <script>
 (function(){
-  "use strict";
-  var MESES = {"01":"Jan","02":"Fev","03":"Mar","04":"Abr","05":"Mai","06":"Jun","07":"Jul","08":"Ago","09":"Set","10":"Out","11":"Nov","12":"Dez"};
-  var MESES_LONGO = {"01":"janeiro","02":"fevereiro","03":"março","04":"abril","05":"maio","06":"junho","07":"julho","08":"agosto","09":"setembro","10":"outubro","11":"novembro","12":"dezembro"};
-  var DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
-  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  var JERSEY = 'M30 10 L42 6 Q50 13 58 6 L70 10 L91 25 L81 41 L72 35 L72 93 L28 93 L28 35 L19 41 L9 25 Z';
-  function jerseyR(id){ return '<svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+JERSEY+'"/></clipPath></defs><path d="'+JERSEY+'" fill="#fff" stroke="#14161A" stroke-width="3"/><g clip-path="url(#'+id+')"><path d="M10 30 L34 6 L96 76 L72 100 Z" fill="#C8102E"/></g></svg>'; }
-  function jerseyB(id){ return '<svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+JERSEY+'"/></clipPath></defs><path d="'+JERSEY+'" fill="#0B2D6B" stroke="#fff" stroke-width="3"/><g clip-path="url(#'+id+')"><rect x="0" y="40" width="100" height="20" fill="#F2BE1B"/></g></svg>'; }
+  var MES = {"01":"jan","02":"fev","03":"mar","04":"abr","05":"mai","06":"jun","07":"jul","08":"ago","09":"set","10":"out","11":"nov","12":"dez"};
+  var MESL = {"01":"janeiro","02":"fevereiro","03":"março","04":"abril","05":"maio","06":"junho","07":"julho","08":"agosto","09":"setembro","10":"outubro","11":"novembro","12":"dezembro"};
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function brl(v){ return "R$ " + Math.round(v).toLocaleString("pt-BR"); }
+  function lm(m){ return MES[m.slice(5,7)]; }
+  function slug(s){ return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim(); }
+  function pagoDe(c, k){
+    if (k === "uniforme") return Math.min(c.uniforme || 0, (c.uniformePagos || []).reduce(function(a,v){ return a + (+v||0); }, 0));
+    var a = c[k + "Pagos"]; if (a && a.length) return a.reduce(function(s,v){ return s + (+v||0); }, 0);
+    return c[k + "Pago"] ? (c[k] || 0) : 0;
+  }
+  function linhas(c){ var l = ["quadra","juiz"]; if (!c.semBola) l.push("bola"); if ((c.uniforme||0) > 0) l.push("uniforme"); return l; }
+  var NOME = {quadra:"Quadra", juiz:"Juiz", bola:"Bola", uniforme:"Camisas (fornecedor)"};
 
-  function brl(n){ var v = (typeof n === "number" && !isNaN(n)) ? n : 0; return (v < 0 ? "− " : "") + "R$ " + Math.abs(v).toLocaleString("pt-BR", {maximumFractionDigits:2}); }
-  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-  function slug(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,""); }
-  function monthLabel(m){ var p = m.split("-"); return (MESES[p[1]] || p[1]) + "/" + p[0].slice(2); }
-  function todayMonth(){ var n = new Date(); return n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0"); }
-  function isFuture(m){ return m > todayMonth(); }
-  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
-
-  var state = { db:null, meses:[], current:null, pagamentos:[], custos:{}, times:{}, canEdit:false, escalar:false, isOwner:false, bank:{status:"off"}, checking:null, apelidos:{} };
-  var el = {};
-  ["months","due","kpis","debts","admin","member-form","m-tipo","m-nome","m-valor","copy-prev-btn","escalar-btn","escalar","teams","avulsos","av-sub","costs","hist","storage-note"].forEach(function(id){ el[id] = document.getElementById(id); });
-
-  function uniDe(p){ if (!p || p.tipo !== "mensal") return null; var k = slug(p.nome); for (var i = 0; i < state.pagamentos.length; i++){ var u = state.pagamentos[i]; if (u.tipo === "uniforme" && u.mes === p.mes && slug(u.nome) === k) return u; } return null; }
-  function uniSoltos(m){ return pagsDo(m).filter(function(u){ return u.tipo === "uniforme" && !pagsDo(m).some(function(x){ return x.tipo === "mensal" && slug(x.nome) === slug(u.nome); }); }); }
-  function pagsDo(m){ return state.pagamentos.filter(function(p){ return p.mes === m; }); }
-  function custosDo(m){ return Object.assign({quadra:0, quadraPago:false, juiz:0, juizPago:false, bola:0, bolaPago:false, semBola:false, uniforme:0, uniformePago:false}, state.custos[m] || {}); }
-  function custoLinhas(c){
-    var l = [{key:"quadra", label:"Quadra"}, {key:"juiz", label:"Juiz"}];
-    if (!c.semBola) l.push({key:"bola", label:"Bola nova"});
-    if (c.uniforme > 0) l.push({key:"uniforme", label:"Uniformes River x Boca"});
-    return l;
-  }
-  function pagoDe(c, key){
-    if (key === "uniforme"){
-      var base = (Array.isArray(c.uniformePagos) ? c.uniformePagos : []).reduce(function(a, v){ return a + (+v || 0); }, 0);
-      return Math.min(c.uniforme || 0, base);
-    }
-    var arr = c[key + "Pagos"];
-    if (Array.isArray(arr) && arr.length) return arr.reduce(function(a, v){ return a + (+v || 0); }, 0);
-    return c[key + "Pago"] ? (c[key] || 0) : 0;
-  }
-  function tercas(m){ var p = m.split("-"), y = +p[0], mo = +p[1] - 1, n = 0; for (var d = new Date(y, mo, 1); d.getMonth() === mo; d.setDate(d.getDate() + 1)) if (d.getDay() === 2) n++; return n; }
-  function custosPagos(m){ var c = custosDo(m); return custoLinhas(c).reduce(function(a, d){ return a + pagoDe(c, d.key); }, 0); }
-  function custosTotal(m){ var c = custosDo(m); return custoLinhas(c).reduce(function(a, d){ return a + (c[d.key] || 0); }, 0); }
-  function fixosTotal(m){ var c = custosDo(m); return custoLinhas(c).filter(function(d){ return d.key !== "uniforme"; }).reduce(function(a, d){ return a + (c[d.key] || 0); }, 0); }
-  function fixosPagos(m){ var c = custosDo(m); return custoLinhas(c).filter(function(d){ return d.key !== "uniforme"; }).reduce(function(a, d){ return a + pagoDe(c, d.key); }, 0); }
-  function arrecadado(m){ return pagsDo(m).reduce(function(a, p){ return a + (p.pago ? p.valor : 0); }, 0); }
-  function defaultMonth(lista){
-    var s = lista.slice().sort(), t = todayMonth();
-    if (s.indexOf(t) !== -1) return t;
-    var e = s.filter(function(m){ return m < t; });
-    return e.length ? e[e.length-1] : s[0];
-  }
-
-  /* ---------- render ---------- */
-  function renderMonths(){
-    var h = state.meses.slice().sort().map(function(m){
-      var cls = "month" + (m === state.current ? " active" : "") + (isFuture(m) ? " future" : "");
-      return '<button type="button" class="'+cls+'" data-m="'+m+'"'+(m === state.current ? ' aria-current="true"' : '')+'>'+monthLabel(m)+'</button>';
-    }).join("");
-    if (state.canEdit) h += '<button type="button" class="month-add" id="add-month">+ iniciar próximo mês</button>';
-    else h += '<span class="ro-badge">Somente leitura</span>';
-    el.months.innerHTML = h;
-    Array.prototype.forEach.call(el.months.querySelectorAll(".month"), function(b){
-      b.addEventListener("click", function(){ state.current = b.getAttribute("data-m"); state.escalar = false; renderAll(); });
-    });
-    var add = document.getElementById("add-month");
-    if (add) add.addEventListener("click", function(){
-      var s = state.meses.slice().sort(), last = s[s.length-1].split("-");
-      var y = +last[0], mm = +last[1] + 1; if (mm > 12){ mm = 1; y++; }
-      addMonth(y + "-" + String(mm).padStart(2,"0"));
-    });
-  }
-
-  function renderDue(){
-    var m = state.current, p = m.split("-");
-    var venc = new Date(+p[0], +p[1]-1, 10);
-    var hoje = new Date(); hoje.setHours(0,0,0,0);
-    var mens = pagsDo(m).filter(function(x){ return x.tipo === "mensal"; });
-    var pagos = mens.filter(function(x){ return x.pago; }).length;
-    var nomeMes = MESES_LONGO[p[1]];
-    var titulo, sub;
-    if (hoje <= venc){
-      titulo = "Mensalidade de " + nomeMes + " vence na " + DIAS[venc.getDay()] + ", 10/" + p[1];
-      sub = "Depois disso, multa de 20% (R$ 66) e só joga após o pagamento.";
-    } else if (m === todayMonth()){
-      titulo = "Mensalidade de " + nomeMes + " venceu dia 10/" + p[1];
-      sub = "Quem ainda não pagou paga com multa de 20% (R$ 66) e só joga após o pagamento.";
-    } else {
-      titulo = "Mês de " + nomeMes + " encerrado";
-      sub = "Vencimento foi dia 10/" + p[1] + ".";
-    }
-    el.due.innerHTML = '<div class="cal"><b>10</b><span>'+esc((MESES[p[1]]||"").toLowerCase())+'</span></div>' +
-      '<div class="txt"><strong>'+esc(titulo)+'</strong><span>'+esc(sub)+'</span></div>' +
-      '<div class="count"><b>'+pagos+' de '+mens.length+'</b><span>mensalistas pagaram</span></div>';
-  }
-
-  function saldoAcumulado(){
-    return state.meses.reduce(function(t, m){ return t + arrecadado(m) - custosPagos(m); }, 0);
-  }
-  function adiantados(){
-    return state.pagamentos.reduce(function(a, p){ return a + ((p.pago && isFuture(p.mes)) ? p.valor : 0); }, 0);
-  }
-
-  function renderKpis(){
-    var m = state.current, pags = pagsDo(m);
-    var mens = 0, av = 0, uni = 0, doa = 0, aRec = 0, nPend = 0, nMensPago = 0, nAvPago = 0;
-    pags.forEach(function(p){
-      if (p.pago){ if (p.tipo === "avulso"){ av += p.valor; nAvPago++; } else if (p.tipo === "uniforme"){ uni += p.valor; } else if (p.tipo === "doacao"){ doa += p.valor; } else { mens += p.valor; nMensPago++; } }
-      else { aRec += p.valor; nPend++; }
-    });
-    var tot = fixosTotal(m), pg = custosPagos(m), pgFix = fixosPagos(m), pgUni = pg - pgFix;
-    var custoSub = (tot === 0 ? "sem custos lançados" : (pgFix === 0 ? "nada pago ainda" : (pgFix >= tot ? "tudo pago" : brl(pgFix) + " já pagos"))) + " · quadra, juiz e bola";
-    var arr = mens + av + uni + doa, res = arr - pg;
-    var saldo = saldoAcumulado(), adi = adiantados();
-    var saldoSub = "desde julho" + (adi > 0 ? " · inclui " + brl(adi) + " adiantados" : "");
-    var cAtual = custosDo(todayMonth()), aPagar = custoLinhas(cAtual).filter(function(d){ return d.key !== "uniforme"; })
-      .reduce(function(a, d){ return a + Math.max(0, (cAtual[d.key] || 0) - pagoDe(cAtual, d.key)); }, 0);
-    var saldoRows = aPagar > 0 ? '<div class="rows2"><div><span>Contas de '+MESES_LONGO[todayMonth().split("-")[1]]+' a pagar</span><b>'+brl(aPagar)+'</b></div><div><span>Depois de pagar tudo</span><b>'+brl(saldo - aPagar)+'</b></div></div>' : '';
-    var bankRows = "";
-    if (state.isOwner && state.bank.status !== "off"){
-      var b = state.bank, bst;
-      if (b.value != null){
-        var dif = Math.round((b.value - saldo) * 100) / 100;
-        bst = Math.abs(dif) < 1 ? '<span class="bk-ok">'+CHECK+'bate</span>' : '<span class="bk-diff">'+(dif > 0 ? "+ " : "")+brl(dif)+'</span>';
-        bankRows = '<div class="rows2 bank"><div><span>Conta PicPay '+brl(b.value)+'</span>'+bst+'</div></div>';
-      } else {
-        bankRows = '<div class="rows2 bank"><div><span>Conta PicPay</span><span>'+esc(b.note || "consultando…")+'</span></div></div>';
-      }
-    }
-    var mesNome = MESES_LONGO[m.split("-")[1]];
-    el.kpis.innerHTML =
-      '<div class="kpi cash'+(saldo < 0 ? " neg" : "")+'"><span class="label">Saldo do caixa</span><span class="v">'+brl(saldo)+'</span><span class="s">'+esc(saldoSub)+'</span>'+saldoRows+bankRows+'</div>' +
-      '<div class="kpi mes"><span class="label">'+esc(mesNome)+'</span><div class="lines">' +
-        '<div class="ln"><span>Arrecadado<small>'+brl(mens)+' mensal · '+brl(av)+' avulso'+(uni > 0 ? ' · '+brl(uni)+' camisa' : '')+(doa > 0 ? ' · '+brl(doa)+' doação' : '')+'</small></span><b>'+brl(arr)+'</b></div>' +
-        '<div class="ln'+(aRec > 0 ? ' warn' : '')+'"><span>A receber<small>'+(nPend === 0 ? "ninguém devendo" : nPend + (nPend === 1 ? " pendente" : " pendentes"))+'</small></span><b>'+brl(aRec)+'</b></div>' +
-        '<div class="ln"><span>Custos pagos<small>de '+brl(tot)+' · quadra, juiz e bola</small></span><b>'+brl(pgFix)+'</b></div>' +
-      '</div></div>' +
-      '<div class="kpi res '+(res >= 0 ? "pos" : "neg")+'"><span class="label">Resultado do mês</span><span class="v">'+(res > 0 ? "+ " : "")+brl(res)+'</span><span class="tag">'+(res >= 0 ? "Lucro" : "Déficit")+'</span><span class="s">'+brl(arr)+' arrecadado − '+brl(pg)+' pagos'+(pgUni > 0 ? ' (inclui '+brl(pgUni)+' das camisas)' : '')+'</span></div>';
-  }
-
-  function renderDebts(){
-    var t = todayMonth();
-    var lista = state.pagamentos.filter(function(p){ return !p.pago && p.mes < t; })
-      .sort(function(a,b){ return a.mes < b.mes ? -1 : a.mes > b.mes ? 1 : a.nome.localeCompare(b.nome, "pt-BR"); });
-    if (!lista.length){ el.debts.hidden = true; return; }
-    var total = lista.reduce(function(a,p){ return a + p.valor; }, 0);
-    el.debts.hidden = false;
-    el.debts.innerHTML = '<div class="t"><strong>Em aberto de meses anteriores</strong><span>' +
-      lista.map(function(p){ return esc(p.nome) + ' (' + p.tipo + ', ' + (MESES[p.mes.split("-")[1]] || "").toLowerCase() + ')'; }).join(" · ") +
-      '</span></div><span class="v">'+brl(total)+'</span>';
-  }
-
-  function payControl(p){
-    var busy = state.checking === p.id;
-    var label = busy ? "Conferindo…" : (p.pago ? CHECK + "Pago" : "Pendente");
-    var cls = "chip " + (busy ? "busy" : (p.pago ? "ok" : "pend"));
-    if (!state.canEdit) return '<span class="'+cls+'">'+label+'</span>';
-    return '<button type="button" class="'+cls+'" data-act="pago" data-id="'+esc(p.id)+'" aria-label="'+esc(p.nome)+(p.pago ? ' pago, tocar para marcar pendente' : ' pendente, tocar para marcar pago')+'">'+label+'</button>';
-  }
-  function valControl(p){
-    if (!state.canEdit) return '<span class="val">'+brl(p.valor)+'</span>';
-    return '<span class="val">R$<input class="val-input" type="number" min="0" step="1" value="'+p.valor+'" data-act="valor" data-id="'+esc(p.id)+'" aria-label="Mensalidade de '+esc(p.nome)+'"></span>';
-  }
-  function delControl(p){
-    if (!state.canEdit) return '';
-    return '<button type="button" class="del" data-act="del" data-id="'+esc(p.id)+'" aria-label="Remover '+esc(p.nome)+' deste mês">✕</button>';
-  }
-  function fixoRows(list){
-    if (!list.length) return '';
-    return '<ul class="rows" style="padding-top:0">' + list.map(function(f){
-      return '<li class="row" style="grid-template-columns:minmax(0,1fr) auto"><span class="nome">'+esc(f.nome)+(f.obs ? '<small>'+esc(f.obs)+'</small>' : '')+'</span><span class="chip none">Isento</span></li>';
-    }).join("") + '</ul>';
-  }
-  function formaTag(p){
-    if (!state.canEdit || !p.pago || !p.forma) return '';
-    if (p.forma === "dinheiro") return '<small class="cash">Dinheiro</small>';
-    return '<small class="pix">Pix'+(p.pixDe ? ' de ' + esc(p.pixDe.split(" ")[0]) : '')+(p.pixData ? ' · ' + esc(p.pixData) : '')+'</small>';
-  }
-  function memberRows(list){
-    if (!list.length) return '<div class="empty"><strong>Ninguém aqui ainda</strong><span>Adicione mensalistas pelo formulário de lançamentos.</span></div>';
-    return '<ul class="rows">' + list.map(function(p){
-      return '<li class="row"><span class="nome">'+esc(p.nome)+formaTag(p)+'</span>'+valControl(p)+payControl(p)+delControl(p)+'</li>';
-    }).join("") + '</ul>';
-  }
-  function resumo(list){
-    var pagos = list.filter(function(p){ return p.pago; });
-    var tot = pagos.reduce(function(a,p){ return a + p.valor; }, 0);
-    return list.length + (list.length === 1 ? " jogador" : " jogadores") + " · " + pagos.length + " de " + list.length + " pagaram · " + brl(tot);
-  }
-
-  function renderTeams(){
-    var m = state.current;
-    var mens = pagsDo(m).filter(function(p){ return p.tipo === "mensal"; }).sort(function(a,b){ return a.nome.localeCompare(b.nome, "pt-BR"); });
-    var mapa = (state.times[m] && state.times[m].mapa) || {};
-    var river = [], boca = [], sem = [];
-    var fixos = (state.times[m] && Array.isArray(state.times[m].fixos)) ? state.times[m].fixos : [];
-    var fR = fixos.filter(function(f){ return f.time === "r"; }), fB = fixos.filter(function(f){ return f.time === "b"; });
-    mens.forEach(function(p){ var t = mapa[slug(p.nome)]; if (t === "r") river.push(p); else if (t === "b") boca.push(p); else sem.push(p); });
-    var h = "";
-    if (river.length || boca.length){
-      h += '<div class="card"><div class="team-head river"><span class="band" aria-hidden="true"></span>'+jerseyR("cR")+'<div><h2 class="anton">River Plate</h2><span class="s">'+resumo(river)+'</span></div></div>'+memberRows(river)+fixoRows(fR)+'</div>';
-      h += '<div class="card"><div class="team-head boca"><span class="band" aria-hidden="true"></span>'+jerseyB("cB")+'<div><h2 class="anton">Boca Juniors</h2><span class="s">'+resumo(boca)+'</span></div></div>'+memberRows(boca)+fixoRows(fB)+'</div>';
-      if (sem.length) h += '<div class="card" style="grid-column:1 / -1"><div class="team-head none"><div><h2 class="anton">Sem time</h2><span class="s muted">'+resumo(sem)+'</span></div></div>'+memberRows(sem)+'</div>';
-    } else {
-      h += '<div class="card" style="grid-column:1 / -1"><div class="team-head none"><div><h2 class="anton">Mensalistas</h2><span class="s muted">'+resumo(mens)+(mens.length ? ' · times ainda não escalados' : '')+'</span></div></div>'+memberRows(mens)+'</div>';
-    }
-    el.teams.innerHTML = h;
-  }
-
-  function renderUniformes(){
-    var box = document.getElementById("uniformes");
-    var uni = state.pagamentos.filter(function(p){ return p.tipo === "uniforme"; });
-    var mesC = null; state.meses.slice().sort().forEach(function(m){ if (custosDo(m).uniforme > 0 && !mesC) mesC = m; });
-    if (!uni.length || !mesC){ box.hidden = true; return; }
-    var wasOpen = !!box.querySelector("details[open]");
-    var c = custosDo(mesC), total = c.uniforme || 0;
-    var caixa = (Array.isArray(c.uniformePagos) ? c.uniformePagos : []).reduce(function(a, v){ return a + (+v || 0); }, 0);
-    var recebido = uni.reduce(function(a, p){ return a + (p.pago ? p.valor : 0); }, 0);
-    var previsto = uni.reduce(function(a, p){ return a + p.valor; }, 0);
-    var falta = Math.max(0, total - caixa);
-    var pagosU = Array.isArray(c.uniformePagos) ? c.uniformePagos : [];
-    var meses = []; uni.forEach(function(p){ if (meses.indexOf(p.mes) === -1) meses.push(p.mes); }); meses.sort();
-    var por = {}, ordem = [];
-    uni.forEach(function(p){ var k = slug(p.nome); if (!por[k]){ por[k] = {nome:p.nome, m:{}}; ordem.push(k); } por[k].m[p.mes] = (por[k].m[p.mes] || []).concat([p]); });
-    ordem.sort(function(a, b){ return por[a].nome.localeCompare(por[b].nome, "pt-BR"); });
-    var quitados = ordem.filter(function(k){ return meses.every(function(m){ return (por[k].m[m] || []).every(function(p){ return p.pago; }) && (por[k].m[m] || []).length; }) || Object.keys(por[k].m).every(function(m){ return por[k].m[m].every(function(p){ return p.pago; }); }); }).length;
-    if (falta <= 0 && uni.every(function(p){ return p.pago; })){ box.hidden = true; return; }
-    box.hidden = false;
-    var head = '<summary><h2 class="anton">Camisas River x Boca</h2><span class="sum">'+brl(caixa)+' de '+brl(total)+' pagos ao fornecedor · faltam '+brl(falta)+'</span><span class="tog">Ver parcelas</span></summary>';
-    var resumoU = '<div class="uni-sum">' +
-      '<div><span class="label">Custo total</span><b>'+brl(total)+'</b></div>' +
-      '<div><span class="label">Já pago ao fornecedor</span><b>'+brl(caixa)+'</b></div>' +
-      '<div><span class="label">Parcelas recebidas</span><b>'+brl(recebido)+'</b><small>de '+brl(previsto)+' · ficam no caixa até o pagamento</small></div>' +
-      '<div><span class="label">Falta pagar ao fornecedor</span><b class="'+(falta > 0 ? 'warn' : 'okc')+'">'+brl(falta)+'</b></div></div>';
-    var lancU = '';
-    if (pagosU.length || state.canEdit){
-      lancU = '<div class="lanc" style="margin:-4px 0 14px"><span class="muted" style="font-size:13px">Pagamentos ao fornecedor:</span> ' + pagosU.map(function(x, i){
-        return '<span class="lanc-item">'+brl(+x || 0)+(state.canEdit ? '<button type="button" class="del" data-act="rmuni" data-m="'+mesC+'" data-i="'+i+'" aria-label="Remover pagamento de '+brl(+x || 0)+' do uniforme">✕</button>' : '')+'</span>';
-      }).join("");
-      if (state.canEdit) lancU += '<span class="lanc-add"><input type="number" min="0" step="1" placeholder="valor" data-lanc-uni="1" aria-label="Valor pago ao fornecedor dos uniformes"><button type="button" class="btn" data-act="lancarUni" data-m="'+mesC+'">Lançar pagamento</button></span>';
-      lancU += '</div>';
-    }
-    var th = '<div class="uni-row uni-th"><span>Jogador</span>' + meses.map(function(m){ return '<span>'+monthLabel(m).split("/")[0]+'</span>'; }).join("") + '</div>';
-    var rows = ordem.map(function(k){
-      var r = por[k];
-      return '<div class="uni-row"><span class="nome">'+esc(r.nome)+'</span>' + meses.map(function(m){
-        var ps = r.m[m] || [];
-        if (!ps.length) return '<span class="muted">—</span>';
-        return '<span>' + ps.map(function(p){
-          var lab = (p.pago ? CHECK : '') + monthLabel(m).split("/")[0] + ' · ' + brl(p.valor);
-          return state.canEdit ? '<button type="button" class="game '+(p.pago ? "ok" : "pend")+'" data-act="pago" data-id="'+esc(p.id)+'" aria-label="Uniforme de '+esc(p.nome)+', '+monthLabel(m)+(p.pago ? ', pago' : ', pendente')+'">'+lab+'</button>'
-            : '<span class="game '+(p.pago ? "ok" : "pend")+'">'+lab+'</span>';
-        }).join(" ") + '</span>';
-      }).join("") + '</div>';
-    }).join("");
-    box.innerHTML = '<details class="fold"'+(wasOpen ? ' open' : '')+'>' + head + (c.uniformeObs ? '<p class="muted" style="margin:0 0 12px;font-size:13px">'+esc(c.uniformeObs)+'</p>' : '') + resumoU + lancU + '<div class="uni-table" style="--cols:'+meses.length+'">' + rows + '</div></details>';
-  }
-
-  function renderAvulsos(){
-    var m = state.current;
-    var av = pagsDo(m).filter(function(p){ return p.tipo === "avulso"; });
-    var grupos = {}, ordem = [];
-    av.forEach(function(p){ var k = slug(p.nome); if (!grupos[k]){ grupos[k] = { nome:p.nome, jogos:[] }; ordem.push(k); } grupos[k].jogos.push(p); });
-    ordem.sort(function(a,b){ return grupos[a].nome.localeCompare(grupos[b].nome, "pt-BR"); });
-    el["av-sub"].textContent = av.length ? (av.length + (av.length === 1 ? " jogo" : " jogos") + " no mês · R$ 20 por jogo") : "R$ 20 por jogo";
-    if (!ordem.length){
-      el.avulsos.innerHTML = '<div class="empty" style="margin:0"><strong>Nenhum avulso em '+MESES_LONGO[m.split("-")[1]]+' ainda</strong><span>Cada jogo entra como uma linha. Quem vier mais de uma vez aparece com a contagem de jogos.</span></div>';
-      return;
-    }
-    el.avulsos.innerHTML = '<ul class="rows" style="padding:0">' + ordem.map(function(k){
-      var g = grupos[k], n = g.jogos.length;
-      var total = g.jogos.reduce(function(a,p){ return a + p.valor; }, 0);
-      var falta = g.jogos.reduce(function(a,p){ return a + (p.pago ? 0 : p.valor); }, 0);
-      var status;
-      if (state.canEdit){
-        status = '<span class="games">' + g.jogos.map(function(p, i){
-          return '<button type="button" class="game '+(p.pago ? "ok" : "pend")+'" data-act="pago" data-id="'+esc(p.id)+'" aria-label="'+esc(p.nome)+' jogo '+(i+1)+(p.pago ? ' pago' : ' pendente')+'">'+(n > 1 ? "J" + (i+1) + " · " : "")+(p.pago ? "Pago" : "Pendente")+'</button>' +
-                 '<button type="button" class="del" data-act="del" data-id="'+esc(p.id)+'" aria-label="Remover jogo '+(i+1)+' de '+esc(p.nome)+'">✕</button>';
-        }).join("") + '</span>';
-      } else {
-        status = falta === 0 ? '<span class="chip ok">'+CHECK+'Pago</span>' : '<span class="chip pend">'+(falta === total ? "Pendente" : "Falta " + brl(falta))+'</span>';
-      }
-      return '<li class="row" style="grid-template-columns:minmax(0,1fr) auto auto;padding-left:0;padding-right:0"><span class="nome">'+esc(g.nome)+'<small>'+n+(n === 1 ? " jogo" : " jogos")+'</small></span><span class="val">'+brl(total)+'</span>'+status+'</li>';
-    }).join("") + '</ul>';
-  }
-
-  function renderCosts(){
-    var m = state.current, c = custosDo(m);
-    var h = custoLinhas(c).filter(function(d){ return d.key !== "uniforme"; }).map(function(d){
-      var val = c[d.key] || 0, pg = pagoDe(c, d.key), arr = Array.isArray(c[d.key + "Pagos"]) ? c[d.key + "Pagos"] : [];
-      var status = pg >= val && val > 0 ? '<span class="chip ok">'+CHECK+'Pago</span>'
-        : (pg > 0 ? '<span class="chip pend">Pago '+brl(pg)+'</span>' : '<span class="chip pend">Pendente</span>');
-      if (state.canEdit && !arr.length) status = '<button type="button" class="chip '+(pg >= val && val > 0 ? "ok" : "pend")+'" data-act="custoPago" data-key="'+d.key+'Pago" aria-label="Marcar '+d.label+' como pago no total">'+(pg >= val && val > 0 ? CHECK + "Pago" : "Pendente")+'</button>';
-      var hint = d.key === "juiz" ? "R$ 80 por terça · " + tercas(m) + " terças no mês" : (d.key === "bola" ? "valor do mês" : (d.key === "uniforme" ? (c.uniformeObs || "compra do mês") : "total do mês"));
-      var v = state.canEdit
-        ? '<span class="v">R$<input class="val-input" type="number" min="0" step="1" value="'+val+'" data-act="custo" data-key="'+d.key+'" aria-label="Total do mês de '+d.label+'"></span>'
-        : '<span class="v">'+brl(val)+'</span>';
-      var lanc = "";
-      if (arr.length || state.canEdit){
-        lanc = '<div class="lanc">' + arr.map(function(x, i){
-          return '<span class="lanc-item">'+brl(+x || 0)+(state.canEdit ? '<button type="button" class="del" data-act="rmlanc" data-key="'+d.key+'" data-i="'+i+'" aria-label="Remover pagamento de '+brl(+x || 0)+' de '+d.label+'">✕</button>' : '')+'</span>';
-        }).join("");
-        if (state.canEdit) lanc += '<span class="lanc-add"><input type="number" min="0" step="1" placeholder="'+(d.key === "juiz" ? "80" : "valor")+'" data-lanc="'+d.key+'" aria-label="Valor pago de '+d.label+'"><button type="button" class="btn" data-act="lancar" data-key="'+d.key+'">Lançar pagamento</button></span>';
-        lanc += '</div>';
-      }
-      if (!state.canEdit && !arr.length) lanc = "";
-      var falta = val - pg;
-      var extra = (d.key === "bola" && state.canEdit) ? ' · <button type="button" class="btn link" data-act="semBola" style="min-height:24px;padding:0;font-size:12.5px">remover</button>' : '';
-      return '<div class="cost"><span class="n">'+d.label+'<small>'+hint+(pg > 0 && falta > 0 ? ' · falta '+brl(falta) : '')+extra+'</small></span>'+v+status+lanc+'</div>';
-    }).join("");
-    if (c.semBola && state.canEdit) h += '<div style="padding:8px 0"><button type="button" class="btn" data-act="addBola">+ Bola nova</button></div>';
-    h += '<div class="cost-total"><span>Total do mês</span><b>'+brl(fixosTotal(m))+'</b></div>';
-    h += '<div class="cost-paid"><span>Já pago</span><b>'+brl(fixosPagos(m))+'</b></div>';
-    el.costs.innerHTML = h;
-  }
-
-  function renderHist(){
-    var meses = state.meses.slice().sort().filter(function(m){ return m <= todayMonth(); });
-    var rows = meses.map(function(m){ var a = arrecadado(m), c = custosPagos(m); return { m:m, a:a, c:c, v:a - c }; });
-    var max = rows.reduce(function(x, r){ return Math.max(x, Math.abs(r.v)); }, 1);
-    el.hist.innerHTML = rows.map(function(r){
-      var alt = Math.max(6, Math.round(Math.abs(r.v) / max * 96));
-      return '<div class="hcol"><div class="hbar">'+(r.v >= 0 ? '<i style="height:'+alt+'px"></i>' : '')+'</div>' +
-        (r.v < 0 ? '<span class="hneg" style="height:'+alt+'px"></span>' : '') +
-        '<div class="hlab"><span class="m">'+monthLabel(r.m).split("/")[0]+(r.m === todayMonth() ? " (em curso)" : "")+'</span><span class="s">'+(r.v >= 0 ? "+ " : "")+brl(r.v)+'</span><span class="d">'+brl(r.a)+' − '+brl(r.c)+'</span></div></div>';
-    }).join("");
-  }
-
-  function renderAdmin(){
-    el.admin.hidden = !state.canEdit;
-    if (!state.canEdit) return;
-    el.escalar.hidden = !state.escalar;
-    el["escalar-btn"].textContent = state.escalar ? "Fechar escalação" : "Escalar times do mês";
-    if (!state.escalar) return;
-    var m = state.current;
-    var mens = pagsDo(m).filter(function(p){ return p.tipo === "mensal"; }).sort(function(a,b){ return a.nome.localeCompare(b.nome, "pt-BR"); });
-    var mapa = (state.times[m] && state.times[m].mapa) || {};
-    var nR = 0, nB = 0;
-    mens.forEach(function(p){ var t = mapa[slug(p.nome)]; if (t === "r") nR++; else if (t === "b") nB++; });
-    var prev = state.meses.slice().sort().filter(function(x){ return x < m; }).pop();
-    el.escalar.innerHTML =
-      '<div class="admin-row" style="justify-content:space-between;align-items:center"><div class="esc-count"><span style="color:#C8102E">River '+nR+'</span><span style="color:#0B2D6B">Boca '+nB+'</span><span class="muted">Sem time '+(mens.length - nR - nB)+'</span></div>' +
-      '<div class="admin-row">' + (prev ? '<button type="button" class="btn" data-act="repetir">Repetir times de '+MESES_LONGO[prev.split("-")[1]]+'</button>' : '') +
-      '<button type="button" class="btn" data-act="sortear">Sortear</button><button type="button" class="btn link" data-act="limpar">Limpar</button></div></div>' +
-      (mens.length ? '<div class="esc-list">' + mens.map(function(p){
-        var k = slug(p.nome), t = mapa[k] || "";
-        return '<div class="esc-item"><span class="n">'+esc(p.nome)+'</span><span class="team-pick" role="group" aria-label="Time de '+esc(p.nome)+'">' +
-          '<button type="button" class="team-btn r'+(t === "r" ? " on" : "")+'" aria-pressed="'+(t === "r")+'" data-act="time" data-k="'+k+'" data-t="r">River</button>' +
-          '<button type="button" class="team-btn b'+(t === "b" ? " on" : "")+'" aria-pressed="'+(t === "b")+'" data-act="time" data-k="'+k+'" data-t="b">Boca</button></span></div>';
-      }).join("") + '</div>' : '<p class="muted" style="margin:0">Cadastre os mensalistas do mês primeiro.</p>');
-  }
-
-  function renderAll(){
-    if (!state.current) return;
-    renderMonths(); renderDue(); renderKpis(); renderDebts(); renderAdmin(); renderTeams(); renderUniformes(); renderAvulsos(); renderCosts(); renderHist();
-  }
-
-  /* ---------- data actions ---------- */
-  function findPag(id){ for (var i = 0; i < state.pagamentos.length; i++) if (state.pagamentos[i].id === id) return state.pagamentos[i]; return null; }
-  function savePag(p){
-    if (!state.db) return;
-    var doc = {mes:p.mes, nome:p.nome, tipo:p.tipo, valor:p.valor, pago:p.pago};
-    if (p.parcela) doc.parcela = p.parcela;
-    if (p.pago && p.forma){ doc.forma = p.forma; if (p.pixRef) doc.pixRef = p.pixRef; if (p.pixDe) doc.pixDe = p.pixDe; if (p.pixData) doc.pixData = p.pixData; }
-    state.db.doc("pagamentos/" + p.id).set(doc).catch(function(){});
-  }
-  function addPag(mes, nome, tipo, valor){
-    var id = tipo !== "mensal" ? (mes + "__" + slug(nome) + "__" + uid()) : (mes + "__" + slug(nome));
-    savePag({id:id, mes:mes, nome:nome, tipo:tipo, valor:valor, pago:false});
-  }
-  function saveCustos(m, patch){
-    if (!state.db) return;
-    var c = Object.assign(custosDo(m), patch, {mes:m});
-    state.db.doc("custosFixos/" + m).set(c).catch(function(){});
-  }
-  function saveTimes(m, mapa){ if (!state.db) return; state.db.doc("times/" + m).set({mes:m, mapa:mapa}).catch(function(){}); }
-  function addMonth(m){
-    if (state.meses.indexOf(m) === -1) state.meses.push(m);
-    state.current = m;
-    if (state.db){
-      state.db.doc("config/meses").set({lista: state.meses}).catch(function(){});
-      if (!state.custos[m]){
-        var prev = state.meses.slice().sort().filter(function(x){ return x < m && state.custos[x]; }).pop();
-        var b = prev ? state.custos[prev] : {};
-        state.db.doc("custosFixos/" + m).set({mes:m, quadra:b.quadra||0, quadraPago:false, juiz:b.juiz||0, juizPago:false, bola:0, bolaPago:false, semBola:true}).catch(function(){});
-      }
-    }
-    renderAll();
-  }
-  function copyPrev(){
-    var m = state.current, s = state.meses.slice().sort(), i = s.indexOf(m);
-    if (i <= 0) return;
-    var prev = pagsDo(s[i-1]).filter(function(p){ return p.tipo === "mensal"; });
-    var ja = {}; pagsDo(m).forEach(function(p){ if (p.tipo === "mensal") ja[slug(p.nome)] = true; });
-    prev.forEach(function(p){ if (!ja[slug(p.nome)]) addPag(m, p.nome, "mensal", 55); });
-  }
-
-  document.addEventListener("click", function(e){
-    var t = e.target.closest("[data-act]");
-    if (!t || !state.canEdit) return;
-    var act = t.getAttribute("data-act"), m = state.current;
-    if (act === "pago"){
-      var p = findPag(t.getAttribute("data-id"));
-      if (!p || state.checking) return;
-      if (p.pago){ p.pago = false; p.forma = p.pixRef = p.pixDe = p.pixData = null; savePag(p); renderAll(); }
-      else conferirPix(p);
-    }
-    else if (act === "del"){ var d = findPag(t.getAttribute("data-id")); if (d && state.db) state.db.doc("pagamentos/" + d.id).delete().catch(function(){}); }
-    else if (act === "custoPago"){ var k = t.getAttribute("data-key"), patch = {}; patch[k] = !custosDo(m)[k]; saveCustos(m, patch); }
-    else if (act === "semBola"){ saveCustos(m, {semBola:true}); }
-    else if (act === "lancar"){
-      var key = t.getAttribute("data-key"), inp = el.costs.querySelector('input[data-lanc="'+key+'"]');
-      var val = parseFloat(inp && inp.value); if (isNaN(val) || val <= 0) { if (inp) inp.focus(); return; }
-      var cc = custosDo(m), arr = Array.isArray(cc[key + "Pagos"]) ? cc[key + "Pagos"].slice() : [];
-      if (!arr.length && cc[key + "Pago"] && cc[key]) arr.push(cc[key]);
-      arr.push(val); var pt = {}; pt[key + "Pagos"] = arr; pt[key + "Pago"] = arr.reduce(function(a,v){ return a + v; }, 0) >= (cc[key] || 0); saveCustos(m, pt);
-    }
-    else if (act === "rmlanc"){
-      var key2 = t.getAttribute("data-key"), i2 = +t.getAttribute("data-i"), cc2 = custosDo(m);
-      var arr2 = (cc2[key2 + "Pagos"] || []).slice(); arr2.splice(i2, 1);
-      var pt2 = {}; pt2[key2 + "Pagos"] = arr2; pt2[key2 + "Pago"] = arr2.length ? arr2.reduce(function(a,v){ return a + v; }, 0) >= (cc2[key2] || 0) : false; saveCustos(m, pt2);
-    }
-    else if (act === "lancarUni" || act === "rmuni"){
-      var mu = t.getAttribute("data-m"), cu = custosDo(mu), au = (Array.isArray(cu.uniformePagos) ? cu.uniformePagos : []).slice();
-      if (act === "lancarUni"){ var iu = document.querySelector('input[data-lanc-uni]'), vu = parseFloat(iu && iu.value); if (isNaN(vu) || vu <= 0){ if (iu) iu.focus(); return; } au.push(vu); }
-      else au.splice(+t.getAttribute("data-i"), 1);
-      saveCustos(mu, {uniformePagos:au, uniformePago:au.reduce(function(a, v){ return a + v; }, 0) >= (cu.uniforme || 0)});
-    }
-    else if (act === "addBola"){ saveCustos(m, {semBola:false}); }
-    else if (act === "time"){
-      var mapa = Object.assign({}, (state.times[m] && state.times[m].mapa) || {});
-      var kk = t.getAttribute("data-k"), tt = t.getAttribute("data-t");
-      if (mapa[kk] === tt) delete mapa[kk]; else mapa[kk] = tt;
-      state.times[m] = {mapa:mapa}; saveTimes(m, mapa); renderAll();
-    }
-    else if (act === "repetir"){
-      var prev = state.meses.slice().sort().filter(function(x){ return x < m; }).pop();
-      var pm = Object.assign({}, (state.times[prev] && state.times[prev].mapa) || {});
-      state.times[m] = {mapa:pm}; saveTimes(m, pm); renderAll();
-    }
-    else if (act === "sortear"){
-      var arr = pagsDo(m).filter(function(p){ return p.tipo === "mensal"; }).map(function(p){ return slug(p.nome); });
-      for (var i = arr.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var x = arr[i]; arr[i] = arr[j]; arr[j] = x; }
-      var nm = {}; arr.forEach(function(s, i){ nm[s] = i % 2 === 0 ? "r" : "b"; });
-      state.times[m] = {mapa:nm}; saveTimes(m, nm); renderAll();
-    }
-    else if (act === "limpar"){ state.times[m] = {mapa:{}}; saveTimes(m, {}); renderAll(); }
+  fetch("data.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(render).catch(function(){
+    document.getElementById("app").innerHTML = '<p class="err">Não foi possível carregar os dados. Tente de novo em instantes.</p>';
   });
-  document.addEventListener("change", function(e){
-    var t = e.target;
-    if (!t.getAttribute || !state.canEdit) return;
-    var act = t.getAttribute("data-act"), v = parseFloat(t.value);
-    if (isNaN(v) || v < 0) v = 0;
-    if (act === "valor"){ var p = findPag(t.getAttribute("data-id")); if (p){ p.valor = v; savePag(p); } }
-    else if (act === "custo"){ var patch = {}; patch[t.getAttribute("data-key")] = v; saveCustos(state.current, patch); }
-  });
-  el["m-tipo"].addEventListener("change", function(){ var tv = el["m-tipo"].value; el["m-valor"].value = tv === "avulso" ? 20 : (tv === "uniforme" ? 15 : 55); });
-  el["member-form"].addEventListener("submit", function(e){
-    e.preventDefault();
-    var nome = el["m-nome"].value.trim(), v = parseFloat(el["m-valor"].value);
-    if (!nome || isNaN(v) || v < 0) return;
-    addPag(state.current, nome, el["m-tipo"].value, v);
-    el["m-nome"].value = ""; el["m-nome"].focus();
-  });
-  el["copy-prev-btn"].addEventListener("click", copyPrev);
-  el["escalar-btn"].addEventListener("click", function(){ state.escalar = !state.escalar; renderAll(); });
 
-  /* ---------- PicPay (só para o dono) ---------- */
-  var bankStarted = false;
-  function bankValue(p){
-    if (!p || typeof p !== "object") return null;
-    var c = [p.withdrawable && p.withdrawable.available, p.available_balance, p.available, p.balance];
-    for (var i = 0; i < c.length; i++){ var n = typeof c[i] === "string" ? parseFloat(c[i]) : c[i]; if (typeof n === "number" && !isNaN(n)) return n; }
-    return null;
-  }
-  function startBank(){
-    if (bankStarted || !state.isOwner) return;
-    bankStarted = true;
-    window.claude.use("mcp").then(function(mcp){
-      if (!mcp) return;
-      state.bank = {status:"loading", value:null, note:"consultando o PicPay…"}; renderKpis();
-      mcp.watchTool("PicPay", "balance_account_get", null, function(ev){
-        if (ev.type === "data"){
-          var v = bankValue(ev.result && ev.result.payload);
-          var when = ev.result && ev.result.cache ? new Date(ev.result.cache.storedAt) : new Date();
-          state.bank = {status:"ok", value:v, note: v == null ? "não consegui ler o saldo" : "atualizado às " + String(when.getHours()).padStart(2,"0") + ":" + String(when.getMinutes()).padStart(2,"0")};
-        } else {
-          var code = ev.error && ev.error.code, keep = state.bank.value;
-          var msg = {
-            needs_reauth: "Reconecte o PicPay em Configurações › Conectores",
-            server_not_connected: "Adicione o PicPay em Configurações › Conectores",
-            selection_required: "Escolha qual conexão do PicPay usar",
-            not_in_manifest: "Acesso ao PicPay não liberado para esta página",
-            blocked_by_policy: "PicPay bloqueado pela organização",
-            approval_required: "PicPay precisa de aprovação",
-            server_unavailable: "PicPay fora do ar agora, tentando de novo"
-          }[code] || "Não foi possível consultar o PicPay agora";
-          var retract = ["needs_reauth","server_not_connected","not_in_manifest","blocked_by_policy","approval_required","selection_required"].indexOf(code) !== -1;
-          state.bank = {status:"err", value: retract ? null : keep, note: msg};
-        }
-        renderKpis();
-      }, {refetchInterval: 300000});
-    }).catch(function(){});
-  }
+  function render(d){
+    var P = Object.keys(d.pagamentos).map(function(k){ return d.pagamentos[k]; });
+    var C = d.custosFixos || {}, meses = (d.meses || []).slice().sort();
+    var hoje = new Date(), hm = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0");
+    var cur = meses.indexOf(hm) >= 0 ? hm : (meses.filter(function(m){ return m <= hm; }).pop() || meses[meses.length-1]);
+    var ate = meses.filter(function(m){ return m <= cur; });
 
-  /* ---------- conferir Pix ao marcar "Pago" ---------- */
-  var ov = document.getElementById("pix-ov"), sheet = document.getElementById("pix-sheet"), toastEl = document.getElementById("toast"), toastT = null;
-  function toast(msg){ toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.hidden = true; }, 4500); }
-  function norm(s){ return " " + String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " "; }
-  function ymd(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-  function hashRef(s){ var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return "px" + h.toString(36) + s.length.toString(36); }
-  function brlTxt(s){ var n = parseFloat(String(s || "").replace(/[^0-9,\-]/g, "").replace(",", ".")); return isNaN(n) ? null : n; }
-  function curtaData(s){ var m = String(s || "").match(/^(\d{1,2}) (\w{3})/); return m ? m[1].padStart(2,"0") + " " + m[2].toLowerCase() : String(s || ""); }
-  function fechar(){ ov.hidden = true; sheet.innerHTML = ""; state.checking = null; renderAll(); }
-  ov.addEventListener("click", function(e){ if (e.target === ov) fechar(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !ov.hidden) fechar(); });
+    function arrec(m){ return P.reduce(function(a,p){ return a + (p.mes === m && p.pago ? p.valor : 0); }, 0); }
+    function custoPago(m){ var c = C[m] || {}; return linhas(c).reduce(function(a,k){ return a + pagoDe(c,k); }, 0); }
 
-  // nomes no painel → partes do nome; alias: trecho do nome do pagador → slug do jogador
-  function aliasDe(tx){
-    var n = norm(tx.nome), best = null;
-    Object.keys(state.apelidos || {}).forEach(function(k){ var nk = norm(k); if (nk.trim() && n.indexOf(nk) !== -1 && (!best || nk.length > best.len)) best = {len:nk.length, alvo:state.apelidos[k]}; });
-    return best ? best.alvo : null;
-  }
-  function nomeBate(tx, p){
-    var al = aliasDe(tx);
-    if (al) return al === slug(p.nome);
-    var partes = norm(p.nome.replace(/\(.*?\)/g, " ")).trim().split(" ").filter(function(w){ return w.length >= 3; });
-    if (!partes.length) return false;
-    var n = norm(tx.nome);
-    return partes.every(function(w){ return n.indexOf(" " + w + " ") !== -1; });
-  }
-  function grupoDe(p){
-    var k = slug(p.nome);
-    var outros = pagsDo(p.mes).filter(function(x){ return !x.pago && x.id !== p.id && slug(x.nome) === k; });
-    return [p].concat(outros);
-  }
-  function soma(lista){ return lista.reduce(function(a, x){ return a + x.valor; }, 0); }
-  function linhasPara(tx, p){
-    var g = grupoDe(p), v = tx.valor;
-    if (Math.abs(v - p.valor) < 0.01 || (p.tipo === "mensal" && Math.abs(v - p.valor * 1.2) < 0.01)) return [p];
-    if (g.length > 1 && Math.abs(v - soma(g)) < 0.01) return g;
-    return null;
-  }
-  function marcar(lista, forma, tx){
-    lista.forEach(function(x){
-      x.pago = true; x.forma = forma;
-      x.pixRef = tx ? tx.ref : null; x.pixDe = tx ? tx.nome : null; x.pixData = tx ? curtaData(tx.quando) : null;
-      savePag(x);
+    // saldo acumulado (mês a mês); adiantamentos de meses futuros entram no mês atual
+    var acc = 0, serie = [];
+    meses.forEach(function(m){ acc += arrec(m) - custoPago(m); if (m <= cur) serie.push({m:m, v:acc}); else serie[serie.length-1].v = acc; });
+    var saldo = acc;
+
+    var mensCur = P.filter(function(p){ return p.mes === cur && p.tipo === "mensal"; });
+    var recebido = arrec(cur);
+
+    // quem está devendo (mensalidade e camisa), meses até o atual
+    var dev = {};
+    P.forEach(function(p){
+      if (p.pago || p.mes > cur || !(p.valor > 0)) return;
+      if (p.tipo !== "mensal" && p.tipo !== "uniforme") return;
+      var k = slug(p.nome); var o = dev[k] || (dev[k] = {nome:p.nome, v:0, itens:[]});
+      o.v += p.valor; o.itens.push((p.tipo === "mensal" ? "mensalidade " : "camisa ") + lm(p.mes));
     });
-    state.checking = null; ov.hidden = true; sheet.innerHTML = ""; renderAll();
-  }
-  function lembrar(tx, p){
-    if (!state.db) return;
-    var mapa = Object.assign({}, state.apelidos || {}); mapa[norm(tx.nome).trim()] = slug(p.nome); state.apelidos = mapa;
-    state.db.doc("config/apelidos").set({mapa: mapa}).catch(function(){});
-  }
+    var devs = Object.keys(dev).map(function(k){ return dev[k]; }).sort(function(a,b){ return b.v - a.v || a.nome.localeCompare(b.nome); });
+    var totDev = devs.reduce(function(a,o){ return a + o.v; }, 0);
 
-  function abrir(html){ sheet.innerHTML = html; ov.hidden = false; var f = sheet.querySelector("[data-focus]") || sheet.querySelector("button"); if (f) f.focus(); }
-  function whoHtml(p){ return '<div class="who"><span><b>'+esc(p.nome)+'</b><br><span class="muted">'+esc(p.tipo === "mensal" ? "Mensalidade" : (p.tipo === "avulso" ? "Avulso" : (p.tipo === "doacao" ? "Doação" : "Uniforme")))+' de '+esc(MESES_LONGO[p.mes.split("-")[1]])+' · '+brl(p.valor)+'</span></span></div>'; }
+    var avs = P.filter(function(p){ return p.tipo === "avulso" && !p.pago && p.mes <= cur && p.valor > 0; })
+               .sort(function(a,b){ return b.mes.localeCompare(a.mes) || a.nome.localeCompare(b.nome); });
+    var totAv = avs.reduce(function(a,p){ return a + p.valor; }, 0);
 
-  function perguntarSemConsulta(p, motivo){
-    abrir('<h3 class="anton" id="pix-title">Como foi o pagamento?</h3>' + whoHtml(p) +
-      '<p class="lead">'+esc(motivo)+'</p>' +
-      '<div class="acts"><button type="button" class="btn primary" data-pv="dinheiro" data-focus>Foi em dinheiro</button><button type="button" class="btn pix" data-pv="pix">Foi Pix, marcar mesmo assim</button><button type="button" class="btn link" data-pv="cancelar">Cancelar</button></div>');
-    sheet.onclick = function(e){
-      var b = e.target.closest("[data-pv]"); if (!b) return;
-      var v = b.getAttribute("data-pv");
-      if (v === "dinheiro") marcar([p], "dinheiro", null);
-      else if (v === "pix") marcar([p], "pix", null);
-      else fechar();
-    };
-  }
-
-  function escolher(p, txs){
-    var usados = {}; state.pagamentos.forEach(function(x){ if (x.pixRef) usados[x.pixRef] = true; });
-    var livres = txs.filter(function(t){ return !usados[t.ref]; });
-    var porNome = livres.filter(function(t){ return nomeBate(t, p); });
-    var porValor = livres.filter(function(t){ return porNome.indexOf(t) === -1 && linhasPara(t, p); });
-    var outros = livres.filter(function(t){ return porNome.indexOf(t) === -1 && porValor.indexOf(t) === -1; }).slice(0, 8);
-    var lista = porNome.concat(porValor, outros);
-    function item(t, i){
-      var cobre = linhasPara(t, p), extra = cobre && cobre.length > 1 ? ' · cobre '+cobre.length+' lançamentos' : '';
-      return '<label class="tx"><input type="radio" name="pixsel" value="'+i+'"><span class="n">'+esc(t.nome)+'<small>'+esc(curtaData(t.quando))+extra+'</small></span><span class="a">'+brl(t.valor)+'</span></label>';
-    }
-    var h = '<h3 class="anton" id="pix-title">Pix não encontrado</h3>' + whoHtml(p) +
-      '<p class="lead">Não achei no PicPay um Pix de '+esc(p.nome)+' no valor de '+brl(p.valor)+'. Foi em dinheiro? Se o Pix veio de outra pessoa, escolha abaixo.</p>';
-    if (lista.length){
-      var idx = 0;
-      h += '<div class="txs">';
-      if (porNome.length){ h += '<span class="grp">Mesmo nome, valor diferente</span>' + porNome.map(function(t){ return item(t, idx++); }).join(""); }
-      if (porValor.length){ h += '<span class="grp">Mesmo valor, outro nome</span>' + porValor.map(function(t){ return item(t, idx++); }).join(""); }
-      if (outros.length){ h += '<span class="grp">Outros Pix recebidos</span>' + outros.map(function(t){ return item(t, idx++); }).join(""); }
-      h += '</div><label class="remember" id="pix-rem" hidden><input type="checkbox" id="pix-rem-cb" checked><span id="pix-rem-txt"></span></label>';
-    } else {
-      h += '<p class="lead muted">Nenhum Pix recebido ainda sem dono nesse período.</p>';
-    }
-    h += '<div class="acts"><button type="button" class="btn primary" data-pv="dinheiro" data-focus>Foi em dinheiro</button>' +
-      (lista.length ? '<button type="button" class="btn pix" data-pv="usar" disabled>Usar este Pix</button>' : '') +
-      '<button type="button" class="btn link" data-pv="cancelar">Cancelar</button></div>';
-    abrir(h);
-    var sel = null;
-    sheet.onchange = function(e){
-      if (e.target.name !== "pixsel") return;
-      sel = lista[+e.target.value];
-      var usar = sheet.querySelector('[data-pv="usar"]'); if (usar) usar.disabled = false;
-      var rem = document.getElementById("pix-rem");
-      if (rem){ var outro = !nomeBate(sel, p); rem.hidden = !outro; document.getElementById("pix-rem-txt").textContent = "Lembrar que Pix de " + sel.nome + " é de " + p.nome; }
-    };
-    sheet.onclick = function(e){
-      var b = e.target.closest("[data-pv]"); if (!b || b.disabled) return;
-      var v = b.getAttribute("data-pv");
-      if (v === "dinheiro") marcar([p], "dinheiro", null);
-      else if (v === "cancelar") fechar();
-      else if (v === "usar" && sel){
-        var cb = document.getElementById("pix-rem-cb"), rem = document.getElementById("pix-rem");
-        if (rem && !rem.hidden && cb && cb.checked) lembrar(sel, p);
-        marcar(linhasPara(sel, p) || [p], "pix", sel);
-        toast("Pago com Pix de " + sel.nome.split(" ")[0] + " · " + brl(sel.valor));
-      }
-    };
-  }
-
-  var ERRO_PIX = {
-    needs_reauth: "A conexão com o PicPay expirou. Reconecte em Configurações › Conectores.",
-    server_not_connected: "O PicPay não está conectado nesta conta. Adicione em Configurações › Conectores.",
-    selection_required: "Escolha qual conexão do PicPay usar no aviso do Claude e tente de novo.",
-    not_in_manifest: "Esta página ainda não tem permissão para ler o extrato do PicPay. Libere no aviso de permissão e tente de novo.",
-    approval_required: "A consulta ao extrato precisa da sua aprovação. Toque em Pago de novo e permita.",
-    blocked_by_policy: "A consulta ao PicPay está bloqueada para esta conta.",
-    server_unavailable: "O PicPay não respondeu agora. Tente de novo em instantes."
-  };
-
-  function conferirPix(p){
-    state.checking = p.id; renderAll();
-    if (!state.isOwner){ perguntarSemConsulta(p, "A conferência no PicPay só funciona na conta do Anderson."); return; }
-    abrir('<h3 class="anton" id="pix-title">Conferindo no PicPay</h3>' + whoHtml(p) + '<div class="who"><span class="spin" aria-hidden="true"></span><span>Procurando o Pix no extrato…</span></div><div class="acts"><button type="button" class="btn link" data-pv="cancelar">Cancelar</button></div>');
-    var cancelado = false;
-    sheet.onclick = function(e){ var b = e.target.closest("[data-pv]"); if (b){ cancelado = true; fechar(); } };
-    var hoje = new Date(), pm = p.mes.split("-");
-    var ini = new Date(+pm[0], +pm[1] - 2, 1), lim = new Date(hoje.getTime() - 89 * 86400000);
-    if (ini < lim) ini = lim;
-    window.claude.use("mcp").then(function(mcp){
-      if (cancelado) return;
-      if (!mcp){ perguntarSemConsulta(p, "Não consegui acessar o PicPay por aqui."); return; }
-      return mcp.callTool("PicPay", "statements_list", {data_inicio: ymd(ini), data_fim: ymd(hoje), limite: 100}, {cache: false}).then(function(res){
-        if (cancelado) return;
-        var pl = res && res.payload, dias = (pl && Array.isArray(pl.dias)) ? pl.dias : [];
-        var txs = [];
-        dias.forEach(function(d){ (Array.isArray(d.movimentacoes) ? d.movimentacoes : []).forEach(function(m){
-          if (m.fluxo !== "INFLOW") return;
-          var v = brlTxt(m.total_amount); if (v == null) return;
-          txs.push({ref: hashRef(m.transaction_id || (m.data_hora + m.contraparte + m.total_amount)), nome: m.contraparte || m.descricao || "Pix", valor: v, quando: m.data_hora || ""});
-        }); });
-        var usados = {}; state.pagamentos.forEach(function(x){ if (x.pixRef) usados[x.pixRef] = true; });
-        var achado = null, linhas = null;
-        txs.some(function(t){ if (usados[t.ref] || !nomeBate(t, p)) return false; var l = linhasPara(t, p); if (l){ achado = t; linhas = l; return true; } return false; });
-        if (achado){
-          marcar(linhas, "pix", achado);
-          toast("Pix encontrado · " + achado.nome.split(" ")[0] + ", " + brl(achado.valor) + " em " + curtaData(achado.quando) + (linhas.length > 1 ? " · " + linhas.length + " lançamentos" : ""));
-        } else escolher(p, txs);
+    // o que o caixa ainda tem para pagar
+    var falta = [];
+    ate.forEach(function(m){
+      var c = C[m] || {};
+      linhas(c).forEach(function(k){
+        var r = (c[k] || 0) - pagoDe(c,k);
+        if (r > 0) falta.push({n: NOME[k] + (k === "uniforme" || m === cur ? "" : " (" + lm(m) + ")"), v:r});
       });
-    }).catch(function(err){
-      if (cancelado) return;
-      var code = err && err.code;
-      perguntarSemConsulta(p, ERRO_PIX[code] || "Não foi possível consultar o PicPay agora.");
     });
-  }
+    var totFalta = falta.reduce(function(a,f){ return a + f.v; }, 0);
 
-  /* ---------- boot ---------- */
-  function boot(){
-    if (!window.claude || !window.claude.use){ el["storage-note"].hidden = false; return; }
-    window.claude.use("user").then(function(user){
-      if (!user) return;
-      return Promise.all([user.canEdit(), user.isOwner()]).then(function(r){ state.canEdit = !!r[0]; state.isOwner = !!r[1]; renderAll(); startBank(); });
-    }).catch(function(){});
-    window.claude.use("db").then(function(db){
-      if (!db){ el["storage-note"].hidden = false; return; }
-      state.db = db;
-      db.doc("config/meses").onSnapshot(function(snap){
-        var d = snap.data(), lista = (d && Array.isArray(d.lista) && d.lista.length) ? d.lista.slice() : [todayMonth()];
-        state.meses = lista;
-        if (!state.current || lista.indexOf(state.current) === -1) state.current = defaultMonth(lista);
-        renderAll();
-      }, function(){ el["storage-note"].hidden = false; });
-      db.collection("pagamentos").onSnapshot(function(snap){
-        state.pagamentos = snap.docs.map(function(d){
-          var x = d.data() || {};
-          return { id:d.id, mes:x.mes, nome:x.nome || "?", tipo:x.tipo === "avulso" ? "avulso" : (x.tipo === "uniforme" ? "uniforme" : (x.tipo === "doacao" ? "doacao" : "mensal")), parcela:x.parcela || null, valor:typeof x.valor === "number" ? x.valor : 0, pago:!!x.pago,
-            forma: x.forma === "pix" || x.forma === "dinheiro" ? x.forma : null, pixRef: typeof x.pixRef === "string" ? x.pixRef : null, pixDe: typeof x.pixDe === "string" ? x.pixDe : null, pixData: typeof x.pixData === "string" ? x.pixData : null };
-        });
-        renderAll();
-      }, function(){});
-      db.collection("custosFixos").onSnapshot(function(snap){
-        var map = {}; snap.docs.forEach(function(d){ map[d.id] = d.data() || {}; }); state.custos = map; renderAll();
-      }, function(){});
-      db.doc("config/apelidos").onSnapshot(function(snap){
-        var d = snap.data(); state.apelidos = (d && d.mapa && typeof d.mapa === "object") ? d.mapa : {};
-      }, function(){});
-      db.collection("times").onSnapshot(function(snap){
-        var map = {}; snap.docs.forEach(function(d){ map[d.id] = d.data() || {}; }); state.times = map; renderAll();
-      }, function(){});
-    }).catch(function(){ el["storage-note"].hidden = false; });
-  }
+    var max = Math.max.apply(null, serie.map(function(s){ return s.v; }).concat([1]));
+    var up = d.atualizadoEm ? new Date(d.atualizadoEm) : null;
+    document.getElementById("upd").textContent = up ? "Atualizado em " + up.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) + " às " + up.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) : "";
 
-  state.current = todayMonth(); state.meses = [state.current];
-  renderAll();
-  boot();
+    var h = "";
+    h += '<section class="card big"><div class="lbl">Dinheiro em caixa</div><div class="v">' + brl(saldo) + '</div><div class="s">Saldo de hoje, já descontado o que foi pago de quadra, juiz, bola e camisas.</div></section>';
+    h += '<section class="duo"><div class="card"><div class="lbl">Recebido em ' + MESL[cur.slice(5,7)] + '</div><div class="v">' + brl(recebido) + '</div><div class="s">mensalidades, camisas e avulsos</div></div>' +
+         '<div class="card"><div class="lbl">Mensalistas</div><div class="v">' + mensCur.length + '</div><div class="s">' + mensCur.filter(function(p){ return p.pago; }).length + ' já pagaram</div></div></section>';
+
+    h += '<section class="card"><h2>Falta o caixa pagar <b class="gold">' + brl(totFalta) + '</b></h2><div class="sub">Contas de ' + MESL[cur.slice(5,7)] + ' e o que ainda falta repassar</div>';
+    h += falta.length ? '<ul>' + falta.map(function(f){ return '<li><span class="n">' + esc(f.n) + '</span><span class="val">' + brl(f.v) + '</span></li>'; }).join("") + '</ul>' : '<div class="empty">Tudo pago ✓</div>';
+    h += '</section>';
+
+    h += '<section class="card"><h2>Mensalistas devendo <b class="bad">' + brl(totDev) + '</b></h2><div class="sub">' + (devs.length ? devs.length + (devs.length === 1 ? " pessoa" : " pessoas") + ", mensalidade e parcela da camisa" : "") + '</div>';
+    h += devs.length ? '<ul>' + devs.map(function(o){ return '<li><span class="n">' + esc(o.nome) + '<small>' + esc(o.itens.join(" + ")) + '</small></span><span class="val bad">' + brl(o.v) + '</span></li>'; }).join("") + '</ul>' : '<div class="empty">Ninguém devendo ✓</div>';
+    h += '</section>';
+
+    h += '<section class="card"><h2>Avulsos devendo <b class="bad">' + brl(totAv) + '</b></h2>';
+    h += avs.length ? '<ul style="margin-top:6px">' + avs.map(function(p){ return '<li><span class="n">' + esc(p.nome) + '<small>jogo de ' + lm(p.mes) + '</small></span><span class="val bad">' + brl(p.valor) + '</span></li>'; }).join("") + '</ul>' : '<div class="empty">Nenhum avulso devendo ✓</div>';
+    h += '</section>';
+
+    h += '<section class="card"><h2>Caixa mês a mês</h2><div class="chart" role="img" aria-label="Saldo do caixa ao fim de cada mês">' +
+      serie.map(function(s){ var hgt = Math.max(2, Math.round(s.v / max * 100)); return '<div class="bar' + (s.m === cur ? " now" : "") + '"><em>' + brl(s.v).replace("R$ ","") + '</em><i style="height:' + hgt + '%"></i><span>' + lm(s.m) + '</span></div>'; }).join("") +
+      '</div></section>';
+
+    document.getElementById("app").innerHTML = h;
+  }
 })();
 </script>
-
-
-
-
 </body>
 </html>
