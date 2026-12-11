@@ -1677,7 +1677,7 @@
    "nome": "Serginho",
    "tipo": "mensal",
    "valor": 55,
-   "pago": false
+   "pago": true
   },
   "2026-12__serginho__unif2": {
    "mes": "2026-12",
@@ -1826,5 +1826,5 @@
   "2026-12",
   "2027-01"
  ],
- "atualizadoEm": "2026-12-10T23:17"
+ "atualizadoEm": "2026-12-10T23:18"
 }
