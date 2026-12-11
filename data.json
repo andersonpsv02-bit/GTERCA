@@ -1499,14 +1499,14 @@
    "nome": "Fernando",
    "tipo": "mensal",
    "valor": 55,
-   "pago": false
+   "pago": true
   },
   "2026-12__fernando__unif2": {
    "mes": "2026-12",
    "nome": "Fernando",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__guilherme__av0812g": {
@@ -1826,5 +1826,5 @@
   "2026-12",
   "2027-01"
  ],
- "atualizadoEm": "2026-12-10T23:33"
+ "atualizadoEm": "2026-12-10T23:35"
 }
