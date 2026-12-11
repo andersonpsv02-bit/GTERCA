@@ -1692,14 +1692,14 @@
    "nome": "TL",
    "tipo": "mensal",
    "valor": 55,
-   "pago": false
+   "pago": true
   },
   "2026-12__tl__unif2": {
    "mes": "2026-12",
    "nome": "TL",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__yuri": {
@@ -1826,5 +1826,5 @@
   "2026-12",
   "2027-01"
  ],
- "atualizadoEm": "2026-12-10T23:35"
+ "atualizadoEm": "2026-12-11T00:09"
 }
