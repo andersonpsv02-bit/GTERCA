@@ -1521,14 +1521,14 @@
    "nome": "Henrique",
    "tipo": "mensal",
    "valor": 55,
-   "pago": false
+   "pago": true
   },
   "2026-12__henrique__unif2": {
    "mes": "2026-12",
    "nome": "Henrique",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__hudson__av0812h": {
@@ -1543,14 +1543,14 @@
    "nome": "Junior",
    "tipo": "mensal",
    "valor": 55,
-   "pago": false
+   "pago": true
   },
   "2026-12__junior__unif2": {
    "mes": "2026-12",
    "nome": "Junior",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__leandro": {
@@ -1610,14 +1610,14 @@
    "nome": "Nando",
    "tipo": "mensal",
    "valor": 55,
-   "pago": false
+   "pago": true
   },
   "2026-12__nando__unif2": {
    "mes": "2026-12",
    "nome": "Nando",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__nicanor": {
@@ -1655,14 +1655,14 @@
    "nome": "Peterson",
    "tipo": "mensal",
    "valor": 55,
-   "pago": false
+   "pago": true
   },
   "2026-12__peterson__unif2": {
    "mes": "2026-12",
    "nome": "Peterson",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__rafael-n__av0812r": {
@@ -1826,5 +1826,5 @@
   "2026-12",
   "2027-01"
  ],
- "atualizadoEm": "2026-12-10T11:59"
+ "atualizadoEm": "2026-12-10T23:17"
 }
