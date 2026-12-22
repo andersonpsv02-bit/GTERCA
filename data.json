@@ -1348,15 +1348,22 @@
    "mes": "2026-12",
    "nome": "Carioca",
    "tipo": "mensal",
-   "valor": 55,
-   "pago": false
+   "valor": 66,
+   "pago": true
+  },
+  "2026-12__carioca__doa1512": {
+   "mes": "2026-12",
+   "nome": "Carioca",
+   "tipo": "doacao",
+   "valor": 10,
+   "pago": true
   },
   "2026-12__carioca__unif2": {
    "mes": "2026-12",
    "nome": "Carioca",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__davidson": {
@@ -1572,15 +1579,15 @@
    "mes": "2026-12",
    "nome": "Liminha",
    "tipo": "mensal",
-   "valor": 55,
-   "pago": false
+   "valor": 66,
+   "pago": true
   },
   "2026-12__liminha__unif2": {
    "mes": "2026-12",
    "nome": "Liminha",
    "tipo": "uniforme",
    "valor": 15,
-   "pago": false,
+   "pago": true,
    "parcela": 2
   },
   "2026-12__luiz-mozer__av0812l": {
@@ -1665,6 +1672,13 @@
    "pago": true,
    "parcela": 2
   },
+  "2026-12__rafael-jose__av1512r": {
+   "mes": "2026-12",
+   "nome": "Rafael José",
+   "tipo": "avulso",
+   "valor": 20,
+   "pago": true
+  },
   "2026-12__rafael-n__av0812r": {
    "mes": "2026-12",
    "nome": "Rafael N.",
@@ -1723,27 +1737,24 @@
    "tipo": "mensal",
    "valor": 55,
    "pago": true
+  },
+  "2027-01__william": {
+   "mes": "2027-01",
+   "nome": "William",
+   "tipo": "mensal",
+   "valor": 55,
+   "pago": true
   }
  },
  "custosFixos": {
-  "2026-10": {
-   "bola": 80,
-   "bolaPago": true,
-   "juiz": 320,
-   "juizPago": true,
-   "mes": "2026-10",
-   "quadra": 750,
-   "quadraPago": true,
-   "semBola": false
-  },
-  "2027-01": {
+  "2026-07": {
    "bola": 0,
    "bolaPago": false,
-   "juiz": 400,
-   "juizPago": false,
-   "mes": "2027-01",
+   "juiz": 320,
+   "juizPago": true,
+   "mes": "2026-07",
    "quadra": 750,
-   "quadraPago": false,
+   "quadraPago": true,
    "semBola": true
   },
   "2026-08": {
@@ -1756,26 +1767,22 @@
    "quadraPago": true,
    "semBola": true
   },
-  "2026-12": {
-   "bola": 0,
-   "bolaPago": false,
-   "juiz": 500,
-   "juizPago": false,
-   "juizPagos": [
-    100,
-    100
-   ],
-   "mes": "2026-12",
-   "quadra": 750,
-   "quadraPago": false,
-   "semBola": true
-  },
   "2026-09": {
    "bola": 100,
    "bolaPago": true,
    "juiz": 400,
    "juizPago": true,
    "mes": "2026-09",
+   "quadra": 750,
+   "quadraPago": true,
+   "semBola": false
+  },
+  "2026-10": {
+   "bola": 80,
+   "bolaPago": true,
+   "juiz": 320,
+   "juizPago": true,
+   "mes": "2026-10",
    "quadra": 750,
    "quadraPago": true,
    "semBola": false
@@ -1806,14 +1813,29 @@
     300
    ]
   },
-  "2026-07": {
+  "2026-12": {
    "bola": 0,
    "bolaPago": false,
-   "juiz": 320,
-   "juizPago": true,
-   "mes": "2026-07",
+   "juiz": 500,
+   "juizPago": false,
+   "juizPagos": [
+    100,
+    100,
+    100
+   ],
+   "mes": "2026-12",
    "quadra": 750,
    "quadraPago": true,
+   "semBola": true
+  },
+  "2027-01": {
+   "bola": 0,
+   "bolaPago": false,
+   "juiz": 400,
+   "juizPago": false,
+   "mes": "2027-01",
+   "quadra": 750,
+   "quadraPago": false,
    "semBola": true
   }
  },
@@ -1826,5 +1848,5 @@
   "2026-12",
   "2027-01"
  ],
- "atualizadoEm": "2026-12-11T00:09"
+ "atualizadoEm": "2026-12-22T12:58"
 }
